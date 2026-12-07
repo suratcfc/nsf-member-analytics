@@ -399,6 +399,8 @@ footer code{font-family:var(--mono);background:var(--paper-2);padding:2px 7px;bo
 @media(max-width:980px){.gender-status-grid{grid-template-columns:1fr}}
 
 .month-picker{margin-bottom:24px}
+.month-picker-year{display:flex;align-items:center;gap:12px;margin:16px 0;font-weight:600}
+.month-picker-year select{font:inherit;color:var(--ink);background:var(--paper-2);border:1px solid var(--line);border-radius:8px;padding:10px 36px 10px 14px;min-width:150px;color-scheme:dark}
 .month-picker h3{margin:0 0 8px;font-size:18px}
 .month-picker-years{display:grid;gap:16px;margin:20px 0}
 .month-picker-years fieldset{border:1px solid var(--line);border-radius:12px;padding:12px;min-width:0}
@@ -477,6 +479,7 @@ footer code{font-family:var(--mono);background:var(--paper-2);padding:2px 7px;bo
     <div class="card chart month-picker" id="monthPicker">
       <h3>รวมสมาชิกใหม่ตามเดือนที่เลือก</h3>
       <p class="month-note">ติ๊กได้หลายเดือนและข้ามปี · ยอดรวมส่วนนี้ไม่เปลี่ยนกราฟเปรียบเทียบหรือยอดสะสมทั้งปี</p>
+      <label class="month-picker-year" for="sumYear">เลือกปี <select id="sumYear" aria-controls="sumMonths"></select></label>
       <div class="month-actions"><button type="button" id="sumCurrentYear">เลือกทุกเดือนที่มีข้อมูลปี 2569</button><button type="button" id="sumClear">ล้างที่เลือก</button></div>
       <div class="month-sum" id="sumResult" role="status" aria-live="polite" aria-atomic="true"></div>
       <div class="month-picker-years" id="sumMonths"></div>
@@ -921,6 +924,7 @@ footer code{font-family:var(--mono);background:var(--paper-2);padding:2px 7px;bo
 
   // Independent month selection: sum monthly new-member counts, never cumulative points.
   var pickedMonths=new Set();
+  var pickedViewYear=2569;
   function selectableMonths(){
     return cumulativeSeries().map(function(s){
       var previous=0;
@@ -949,7 +953,13 @@ footer code{font-family:var(--mono);background:var(--paper-2);padding:2px 7px;bo
   var sumMonthNames=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
   function renderMonthPicker(){
     var container=document.getElementById('sumMonths');container.innerHTML='';
-    selectableMonths().forEach(function(s){
+    var series=selectableMonths(),yearSelect=document.getElementById('sumYear');
+    yearSelect.innerHTML='';
+    series.forEach(function(s){var option=el('option','','ปี '+s.year);option.value=String(s.year);yearSelect.appendChild(option);});
+    if(!series.some(function(s){return s.year===pickedViewYear;})&&series.length)pickedViewYear=series[0].year;
+    yearSelect.value=String(pickedViewYear);
+    document.getElementById('sumCurrentYear').textContent='เลือกทุกเดือนที่มีข้อมูลปี '+pickedViewYear;
+    series.filter(function(s){return s.year===pickedViewYear;}).forEach(function(s){
       var field=el('fieldset');field.appendChild(el('legend','','ปี '+s.year));
       var grid=el('div','month-picker-grid');
       sumMonthNames.forEach(function(name,i){
@@ -967,9 +977,10 @@ footer code{font-family:var(--mono);background:var(--paper-2);padding:2px 7px;bo
     document.getElementById('sumSource').textContent='แหล่งข้อมูล: Tableau · VIEW_BI_DS · ปี 2569 ถึง '+summaryAsOf+' · ปีก่อนใช้ยอดเพิ่มระหว่างสิ้นเดือนจากข้อมูลสะสมเต็มปี · ผลรวมคือยอดรายเดือน ไม่ใช่จำนวนบุคคลไม่ซ้ำข้ามปี';
     renderPickedTotal();
   }
+  document.getElementById('sumYear').addEventListener('change',function(){pickedViewYear=Number(this.value);renderMonthPicker();});
   document.getElementById('sumClear').addEventListener('click',function(){pickedMonths.clear();renderMonthPicker();});
   document.getElementById('sumCurrentYear').addEventListener('click',function(){
-    pickedMonths.clear();var current=selectableMonths().find(function(s){return s.year===2569;});
+    var current=selectableMonths().find(function(s){return s.year===pickedViewYear;});
     if(current)current.months.forEach(function(m){pickedMonths.add(m.key);});renderMonthPicker();
   });
   renderMonthPicker();
