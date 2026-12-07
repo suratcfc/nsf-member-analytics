@@ -616,7 +616,6 @@ footer code{font-family:var(--mono);background:var(--paper-2);padding:2px 7px;bo
 
 <footer>
   <div class="wrap">
-    <span>ที่มา <b id="fSource"></b></span>
     <span>นิยาม <code id="fDef"></code></span>
     <span>ข้อมูล ณ <b id="fAsOf"></b></span>
   </div>
@@ -693,8 +692,6 @@ footer code{font-family:var(--mono);background:var(--paper-2);padding:2px 7px;bo
   var genderStatusAsOf = D.meta.genderStatusAsOf || detailAsOf;
   document.getElementById('periodLine').textContent =
     D.meta.periodLabel;
-  document.getElementById('fSource').textContent =
-    (D.meta.summarySource || D.meta.source) + ' · มิติ aggregate อัปเดตอัตโนมัติจาก Tableau';
   document.getElementById('fDef').textContent = D.meta.definition;
   document.getElementById('fAsOf').textContent = asOfSummary();
 
@@ -898,7 +895,7 @@ footer code{font-family:var(--mono);background:var(--paper-2);padding:2px 7px;bo
       var label=el('div');label.appendChild(yearLabels);label.appendChild(el('span','month-label'+(m.partial?' part':''),m.label+(m.partial?' *':'')));labs.appendChild(label);tbody.appendChild(row);
     });
     table.appendChild(tbody);
-    document.getElementById('monthNote').textContent='แหล่งข้อมูล: Tableau · VIEW_BI_DS · ปี 2569 ถึง '+summaryAsOf+
+    document.getElementById('monthNote').textContent='ปี 2569 ถึง '+summaryAsOf+
       ' · เดือนที่จบแล้วเทียบเต็มเดือน; แถบลายทาง (*) เทียบถึงวันเดียวกันของทุกปี · สเกลเริ่มที่ 0'+
       (metric==='money'?' · ป้ายกราฟ: พ. = พันบาท, ล. = ล้านบาท':'')+
       ' · เลื่อนกราฟซ้าย–ขวาเมื่อเลือกหลายปี · — หมายถึงไม่มีข้อมูล ไม่ใช่ 0';
@@ -964,7 +961,7 @@ footer code{font-family:var(--mono);background:var(--paper-2);padding:2px 7px;bo
       });
       field.appendChild(grid);container.appendChild(field);
     });
-    document.getElementById('sumSource').textContent='แหล่งข้อมูล: Tableau · VIEW_BI_DS · ปี 2569 ถึง '+summaryAsOf+' · ปีก่อนใช้ยอดเพิ่มระหว่างสิ้นเดือนจากข้อมูลสะสมเต็มปี · ผลรวมคือยอดรายเดือน ไม่ใช่จำนวนบุคคลไม่ซ้ำข้ามปี';
+    document.getElementById('sumSource').textContent='ปี 2569 ถึง '+summaryAsOf+' · ปีก่อนใช้ยอดเพิ่มระหว่างสิ้นเดือนจากข้อมูลสะสมเต็มปี · ผลรวมคือยอดรายเดือน ไม่ใช่จำนวนบุคคลไม่ซ้ำข้ามปี';
     renderPickedTotal();
   }
   document.getElementById('sumYear').addEventListener('change',function(){pickedViewYear=Number(this.value);renderMonthPicker();});
@@ -1106,7 +1103,7 @@ footer code{font-family:var(--mono);background:var(--paper-2);padding:2px 7px;bo
     });
     svgNode.innerHTML=svg;
     svgNode.setAttribute('aria-label','ยอดสมาชิกใหม่สะสม มกราคมถึงธันวาคม · แสดงปี '+series.map(function(s){return s.year;}).join(', ')+' · เส้นเป้าหมาย '+nf(md.totalTarget)+' คน');
-    document.getElementById('driveNote').textContent='แหล่งข้อมูล: Tableau · VIEW_BI_DS · จุดบนเส้นคือยอดสะสม ณ สิ้นเดือน; ปี 2569 เดือนล่าสุดถึง '+driveDate(latest)+
+    document.getElementById('driveNote').textContent='จุดบนเส้นคือยอดสะสม ณ สิ้นเดือน; ปี 2569 เดือนล่าสุดถึง '+driveDate(latest)+
       ' และไม่แสดงค่าคาดการณ์หลังวันดังกล่าว · ปีเก่าแสดงตามช่วงข้อมูลที่มีจริง'+
       ' · เส้นประสีทองคือเป้าหมายทั้งปี '+driveDate(targetStartDate)+'–'+driveDate(targetEndDate)+' เพิ่มแบบเฉลี่ยตลอด 12 เดือน จาก 0 สู่ '+nf(md.totalTarget)+' คน';
   }
@@ -1320,7 +1317,7 @@ footer code{font-family:var(--mono);background:var(--paper-2);padding:2px 7px;bo
       shareOfMembers:'สมาชิกทุกช่องทาง',
       shareOfMoney:'เงินงวดแรก',
       footnote:function(foot,avgMode){
-        foot.textContent='ที่มา: Tableau · VIEW_BI_DS · ข้อมูลถึง '+summaryAsOf+' · ชิ้นพายรวมครบ '+rows.length+' ช่องทาง โดยกลุ่ม “อื่น ๆ” รวมทุกช่องทางนอก 5 อันดับแรกตามจำนวนสมาชิก'+
+        foot.textContent='ข้อมูลถึง '+summaryAsOf+' · ชิ้นพายรวมครบ '+rows.length+' ช่องทาง โดยกลุ่ม “อื่น ๆ” รวมทุกช่องทางนอก 5 อันดับแรกตามจำนวนสมาชิก'+
           (avgMode?' · ค่าเฉลี่ยคำนวณจากเงินรวม ÷ จำนวนสมาชิก ไม่ได้นำค่าเฉลี่ยมารวมเป็นสัดส่วน':'')+' · ';
         var tableLink=el('a');tableLink.href='#chTable';tableLink.textContent='ดูตัวเลขแยกทุกช่องทางในตารางด้านล่าง';foot.appendChild(tableLink);
       }
@@ -1342,7 +1339,7 @@ footer code{font-family:var(--mono);background:var(--paper-2);padding:2px 7px;bo
       shareOfMembers:'สมาชิกทุกช่องทางที่มา',
       shareOfMoney:'เงินงวดแรก',
       footnote:function(foot,avgMode){
-        foot.textContent='ที่มา: Tableau · VIEW_BI_DS · ข้อมูลถึง '+summaryAsOf+' · แสดงครบทุกรหัส '+rows.length+' รายการ ไม่ยุบเป็นกลุ่ม “อื่น ๆ” · ชิ้นที่เล็กกว่า 0.5% คงสัดส่วนจริงไว้และทำเครื่องหมายเป็นจุดกลมที่ขอบวง กดที่จุดเพื่อดูรายละเอียดได้'+
+        foot.textContent='ข้อมูลถึง '+summaryAsOf+' · แสดงครบทุกรหัส '+rows.length+' รายการ ไม่ยุบเป็นกลุ่ม “อื่น ๆ” · ชิ้นที่เล็กกว่า 0.5% คงสัดส่วนจริงไว้และทำเครื่องหมายเป็นจุดกลมที่ขอบวง กดที่จุดเพื่อดูรายละเอียดได้'+
           (avgMode?' · ค่าเฉลี่ยคำนวณจากเงินรวม ÷ จำนวนสมาชิก ไม่ได้นำค่าเฉลี่ยมารวมเป็นสัดส่วน':'');
       }
     });
@@ -1367,7 +1364,7 @@ footer code{font-family:var(--mono);background:var(--paper-2);padding:2px 7px;bo
       shareOfMoney:'เงินงวดแรกทุกช่วงอายุ',
       asOf:ageAsOf,
       footnote:function(foot,avgMode){
-        foot.textContent='ที่มา: Tableau · VIEW_BI_DS · ข้อมูลถึง '+ageAsOf+' · คำนวณจากปีเกิดเทียบปี 2569 และกระทบยอดกับสมาชิกใหม่สะสมแล้ว · แสดงครบทั้ง '+rows.length+' ช่วงอายุ โดยชิ้นที่เล็กกว่า 0.5% คงสัดส่วนจริงไว้และทำเครื่องหมายเป็นจุดกลมที่ขอบวง'+
+        foot.textContent='ข้อมูลถึง '+ageAsOf+' · คำนวณจากปีเกิดเทียบปี 2569 และกระทบยอดกับสมาชิกใหม่สะสมแล้ว · แสดงครบทั้ง '+rows.length+' ช่วงอายุ โดยชิ้นที่เล็กกว่า 0.5% คงสัดส่วนจริงไว้และทำเครื่องหมายเป็นจุดกลมที่ขอบวง'+
           (avgMode?' · ค่าเฉลี่ยคำนวณจากเงินรวม ÷ จำนวนสมาชิก ไม่ได้นำค่าเฉลี่ยมารวมเป็นสัดส่วน':'')+' · ';
         var tableLink=el('a');tableLink.href='#ageTable';tableLink.textContent='ดูตัวเลขครบทุกช่วงอายุในตารางด้านล่าง';foot.appendChild(tableLink);
       }
@@ -1397,7 +1394,7 @@ footer code{font-family:var(--mono);background:var(--paper-2);padding:2px 7px;bo
       shareOfMembers:'สมาชิกทุกอาชีพ',shareOfMoney:'เงินงวดแรกทุกอาชีพ',
       groupedUnit:'กลุ่มอาชีพ',asOf:asOfLabel,
       footnote:function(foot,avgMode){
-        foot.textContent='ที่มา: Tableau · VIEW_BI_DS · ข้อมูลถึง '+asOfLabel+' · กระทบยอดกับสมาชิกใหม่สะสมแล้ว'+
+        foot.textContent='ข้อมูลถึง '+asOfLabel+' · กระทบยอดกับสมาชิกใหม่สะสมแล้ว'+
           (rest&&rest.length?' · แสดง 7 อาชีพที่มีสมาชิกมากที่สุด และรวมอีก '+rest.length+' กลุ่มเป็น “อาชีพอื่น ๆ”':' · แสดงครบทุกอาชีพ')+
           (avgMode?' · ค่าเฉลี่ยคำนวณจากเงินรวม ÷ จำนวนสมาชิก ไม่ได้นำค่าเฉลี่ยมารวมเป็นสัดส่วน':'');
       }
@@ -1418,7 +1415,7 @@ footer code{font-family:var(--mono);background:var(--paper-2);padding:2px 7px;bo
       detailId:'regionPieDetail',legendLabel:'ภูมิภาคและสัดส่วน',
       shareOfMembers:'สมาชิกทุกภูมิภาค',shareOfMoney:'เงินงวดแรกทุกภูมิภาค',asOf:asOfLabel,
       footnote:function(foot,avgMode){
-        foot.textContent='ที่มา: Tableau · VIEW_BI_DS · ข้อมูลถึง '+asOfLabel+' · แสดงครบทุกภูมิภาคและกระทบยอดกับสมาชิกใหม่สะสมแล้ว'+
+        foot.textContent='ข้อมูลถึง '+asOfLabel+' · แสดงครบทุกภูมิภาคและกระทบยอดกับสมาชิกใหม่สะสมแล้ว'+
           (avgMode?' · ค่าเฉลี่ยคำนวณจากเงินรวม ÷ จำนวนสมาชิก ไม่ได้นำค่าเฉลี่ยมารวมเป็นสัดส่วน':'')+' · ';
         var tableLink=el('a');tableLink.href='#pvTable';tableLink.textContent='ดูรายละเอียดจังหวัดในตารางด้านล่าง';foot.appendChild(tableLink);
       }
@@ -1508,7 +1505,7 @@ footer code{font-family:var(--mono);background:var(--paper-2);padding:2px 7px;bo
       detailId:'genderPieDetail',legendLabel:'เพศและสัดส่วน',
       shareOfMembers:'สมาชิกทุกเพศ',shareOfMoney:'เงินงวดแรกทุกเพศ',asOf:genderStatusAsOf,
       footnote:function(foot,avgMode){
-        foot.textContent='ที่มา: Tableau · VIEW_BI_DS · ข้อมูลถึง '+genderStatusAsOf+' · แสดงครบทุกกลุ่มและกระทบยอดกับสมาชิกใหม่สะสมแล้ว'+
+        foot.textContent='ข้อมูลถึง '+genderStatusAsOf+' · แสดงครบทุกกลุ่มและกระทบยอดกับสมาชิกใหม่สะสมแล้ว'+
           (avgMode?' · ค่าเฉลี่ยคำนวณจากเงินรวม ÷ จำนวนสมาชิก ไม่ได้นำค่าเฉลี่ยมารวมเป็นสัดส่วน':'');
       }
     });
@@ -1530,7 +1527,7 @@ footer code{font-family:var(--mono);background:var(--paper-2);padding:2px 7px;bo
       detailId:'statusPieDetail',legendLabel:'สถานะสมาชิกและสัดส่วน',
       shareOfMembers:'สมาชิกทุกสถานะ',shareOfMoney:'เงินงวดแรกทุกสถานะ',asOf:genderStatusAsOf,
       footnote:function(foot,avgMode){
-        foot.textContent='ที่มา: Tableau · VIEW_BI_DS · ข้อมูลถึง '+genderStatusAsOf+' · แสดงครบทั้ง '+rows.length+' รหัสและกระทบยอดกับสมาชิกใหม่สะสมแล้ว · คำอธิบายรหัสเป็นการอนุมานและยังต้องยืนยันกับเจ้าของข้อมูล'+
+        foot.textContent='ข้อมูลถึง '+genderStatusAsOf+' · แสดงครบทั้ง '+rows.length+' รหัสและกระทบยอดกับสมาชิกใหม่สะสมแล้ว · คำอธิบายรหัสเป็นการอนุมานและยังต้องยืนยันกับเจ้าของข้อมูล'+
           (avgMode?' · ค่าเฉลี่ยคำนวณจากเงินรวม ÷ จำนวนสมาชิก ไม่ได้นำค่าเฉลี่ยมารวมเป็นสัดส่วน':'')+' · ';
         var tableLink=el('a');tableLink.href='#stTable';tableLink.textContent='ดูตัวเลขแยกทุกรหัสในตารางด้านล่าง';foot.appendChild(tableLink);
       }
