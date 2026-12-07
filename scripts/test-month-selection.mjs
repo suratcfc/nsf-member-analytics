@@ -3,7 +3,9 @@ import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
 
 const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
-const ctx = { window: {}, monthYearOrder: [2569,2568,2567,2566,2565,2564] };
+const yearOrder = JSON.parse(html.match(/var monthYearOrder = (\[[^;]+\]);/)[1]);
+assert.deepEqual(yearOrder, Array.from({length:12}, (_, i) => 2569-i));
+const ctx = { window: {}, monthYearOrder: yearOrder };
 vm.createContext(ctx);
 vm.runInContext(readFileSync(new URL('../data/tableau-live.js', import.meta.url), 'utf8'), ctx);
 vm.runInContext('var D=window.NSF_TABLEAU_LIVE;', ctx);
@@ -14,6 +16,7 @@ for (const name of ['driveMonthEnd','reviewedCumulativeMonths','cumulativeSeries
   vm.runInContext(html.slice(start, end), ctx);
 }
 const series = vm.runInContext('selectableMonths()', ctx);
+assert.equal(series.length, 12, 'all twelve historical years are available');
 const current = series.find(s => s.year === 2569);
 assert.ok(current);
 assert.equal(current.months.filter(m => ['2026-01','2026-02'].includes(m.key)).reduce((n,m)=>n+m.members,0),11617);
