@@ -564,7 +564,7 @@ function validateHistoryMonths(rows, asOf, year, totalMembers, totalMoney) {
     }
     byMonth.set(row.key, row);
   }
-  if (!Number.isInteger(totalMembers) || totalMembers < 1 || totalMembers > 1_000_000 ||
+  if (!Number.isSafeInteger(totalMembers) || totalMembers < 1 ||
       !Number.isFinite(totalMoney) || totalMoney < 0) {
     throw new Error(`${label} summary is outside the approved range (members=${totalMembers}, money=${totalMoney})`);
   }
@@ -617,7 +617,7 @@ function cumulativeMonthEnds(year) {
 function validateCumulativeYear(row, year) {
   const label = `Full-year cumulative query ${year + 543}`;
   const members = numberField(row, "members", label);
-  if (!Number.isInteger(members) || members < 1 || members > 1_000_000) {
+  if (!Number.isSafeInteger(members) || members < 1) {
     throw new Error(`${label} total is outside the approved range`);
   }
   let previous = 0;
