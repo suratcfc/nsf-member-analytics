@@ -566,7 +566,7 @@ function validateHistoryMonths(rows, asOf, year, totalMembers, totalMoney) {
   }
   if (!Number.isInteger(totalMembers) || totalMembers < 1 || totalMembers > 1_000_000 ||
       !Number.isFinite(totalMoney) || totalMoney < 0) {
-    throw new Error(`${label} summary is outside the approved range`);
+    throw new Error(`${label} summary is outside the approved range (members=${totalMembers}, money=${totalMoney})`);
   }
   assertClose(sum(rows, "members"), totalMembers, Math.max(10, totalMembers * 0.02), `${label} members`);
   assertClose(roundMoney(sum(rows, "money")), totalMoney, 1, `${label} money`);
