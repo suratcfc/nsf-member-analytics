@@ -117,16 +117,6 @@ section{padding:52px 0 4px;scroll-margin-top:142px}
 .sec-rule{height:1px;background:var(--line);margin:14px 0 26px}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:0 1px 0 rgba(255,255,255,.03) inset,0 6px 20px rgba(0,0,0,.22)}
 
-/* ---------- metric toggle ---------- */
-.metricbar{position:sticky;top:74px;z-index:30;background:rgba(13,25,38,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:10px 0}
-.metricbar .wrap{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-.metricbar .cap{font-size:12.5px;color:var(--muted)}
-.seg{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--surface)}
-.seg button{background:none;border:0;color:var(--muted);font-family:var(--body);font-size:12.5px;padding:7px 15px;cursor:pointer;transition:background .15s,color .15s;white-space:nowrap}
-.seg button:hover{color:var(--ink)}
-.seg button[aria-pressed="true"]{background:var(--gold);color:var(--on-accent);font-weight:600}
-.metricbar .asof{margin-left:auto;font-size:12px;color:var(--muted);font-family:var(--mono)}
-
 /* ---------- bar list ---------- */
 .bars{padding:22px 24px}
 .bar{display:grid;grid-template-columns:minmax(120px,var(--labw,190px)) 1fr auto;align-items:center;gap:14px;padding:7px 0;border-radius:8px;transition:background .12s}
@@ -261,7 +251,6 @@ footer code{font-family:var(--mono);background:var(--paper-2);padding:2px 7px;bo
 @media (max-width:820px){
   .topbar .wrap{height:auto;padding-top:12px;padding-bottom:12px;flex-wrap:wrap;gap:12px}
   .topnav{margin-left:0;width:100%;gap:16px}
-  .metricbar{position:static}
   .bar{grid-template-columns:1fr;gap:5px}
   .bar .bv{text-align:left;min-width:0}
   .cbars{height:180px}
@@ -476,18 +465,6 @@ footer code{font-family:var(--mono);background:var(--paper-2);padding:2px 7px;bo
         <div class="note" id="kGapNote">เทียบกับเป้าหมายสมาชิกใหม่ทั้งปี</div>
       </div>
     </div>
-  </div>
-</div>
-
-<div class="metricbar">
-  <div class="wrap">
-    <span class="cap">แสดงผลด้วย</span>
-    <div class="seg" id="metricSeg" role="group" aria-label="เลือกตัวชี้วัด">
-      <button data-m="members" aria-pressed="true">จำนวนคน</button>
-      <button data-m="money" aria-pressed="false">เงินงวดแรก</button>
-      <button data-m="avg" aria-pressed="false">เฉลี่ยต่อคน</button>
-    </div>
-    <span class="asof" id="asof"></span>
   </div>
 </div>
 
@@ -723,7 +700,6 @@ footer code{font-family:var(--mono);background:var(--paper-2);padding:2px 7px;bo
   var genderStatusAsOf = D.meta.genderStatusAsOf || detailAsOf;
   document.getElementById('periodLine').textContent =
     D.meta.periodLabel + ' · ยอดสมาชิกล่าสุดจาก ' + (D.meta.latestSource || D.meta.source);
-  document.getElementById('asof').textContent = asOfSummary();
   document.getElementById('fSource').textContent =
     (D.meta.summarySource || D.meta.source) + ' · มิติ aggregate อัปเดตอัตโนมัติจาก Tableau';
   document.getElementById('fDef').textContent = D.meta.definition;
@@ -1650,16 +1626,6 @@ footer code{font-family:var(--mono);background:var(--paper-2);padding:2px 7px;bo
     renderAsOfLabels();
   }
   renderAll();
-
-  // ---------- metric toggle ----------
-  document.getElementById('metricSeg').addEventListener('click', function(e){
-    var b = e.target.closest('button'); if(!b) return;
-    metric = b.getAttribute('data-m');
-    this.querySelectorAll('button').forEach(function(x){
-      x.setAttribute('aria-pressed', String(x===b));
-    });
-    renderAll();
-  });
 
   // ---------- scroll rail + nav highlight ----------
   var rail = document.getElementById('scrollrail');
