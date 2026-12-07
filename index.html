@@ -422,7 +422,6 @@ footer code{font-family:var(--mono);background:var(--paper-2);padding:2px 7px;bo
     <a class="brand" href="#top">
       <span class="plate"><img src="assets/logo.png" alt="กองทุนการออมแห่งชาติ"></span>
       <span class="sub">สมาชิกใหม่ ปีปฏิทิน 2569
-        <span>ฝ่ายทะเบียนสมาชิก · กอช.</span>
       </span>
     </a>
     <nav class="topnav" id="nav">
@@ -693,7 +692,7 @@ footer code{font-family:var(--mono);background:var(--paper-2);padding:2px 7px;bo
   var areaMoneyAsOf = D.meta.areaMoneyAsOf || detailAsOf;
   var genderStatusAsOf = D.meta.genderStatusAsOf || detailAsOf;
   document.getElementById('periodLine').textContent =
-    D.meta.periodLabel + ' · ยอดสมาชิกล่าสุดจาก ' + (D.meta.latestSource || D.meta.source);
+    D.meta.periodLabel;
   document.getElementById('fSource').textContent =
     (D.meta.summarySource || D.meta.source) + ' · มิติ aggregate อัปเดตอัตโนมัติจาก Tableau';
   document.getElementById('fDef').textContent = D.meta.definition;
