@@ -240,10 +240,6 @@ tbody tr:last-child td{border-bottom:0}
 .fcard p{margin:0;font-size:13.4px;color:var(--text);line-height:1.6}
 
 /* ---------- caveats / footer ---------- */
-.caveats{padding:22px 26px;margin-bottom:8px}
-.caveats h3{font-family:var(--display);font-weight:600;font-size:14px;margin:0 0 12px;color:var(--ink)}
-.caveats ul{margin:0;padding-left:20px}
-.caveats li{font-size:13px;color:var(--muted);margin-bottom:7px;line-height:1.55}
 footer{border-top:1px solid var(--line);margin-top:56px;padding:30px 0 46px;font-size:12.5px;color:var(--muted)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:10px 30px;align-items:baseline}
 footer code{font-family:var(--mono);background:var(--paper-2);padding:2px 7px;border-radius:5px;color:var(--ink);font-size:12px}
@@ -614,11 +610,6 @@ footer code{font-family:var(--mono);background:var(--paper-2);padding:2px 7px;bo
     <div class="sec-rule"></div>
     <div class="fgrid" id="findings"></div>
 
-    <div style="height:24px"></div>
-    <div class="card caveats">
-      <h3>ข้อควรระวังในการใช้ตัวเลข</h3>
-      <ul id="caveats"></ul>
-    </div>
   </div>
 </section>
 
@@ -1547,7 +1538,7 @@ footer code{font-family:var(--mono);background:var(--paper-2);padding:2px 7px;bo
     });
   }
 
-  // ---------- findings + caveats (render once) ----------
+  // ---------- findings (render once) ----------
   (function(){
     document.getElementById('findingsHint').textContent =
       'วิเคราะห์จากข้อมูล aggregate ล่าสุดถึง ' + findingsAsOf;
@@ -1558,8 +1549,6 @@ footer code{font-family:var(--mono);background:var(--paper-2);padding:2px 7px;bo
       c.appendChild(el('p','',x.body));
       f.appendChild(c);
     });
-    var u = document.getElementById('caveats');
-    D.caveats.forEach(function(t){ u.appendChild(el('li','',t)); });
   })();
 
   // ---------- snapshot date labels ----------
