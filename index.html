@@ -1062,12 +1062,12 @@ footer code{font-family:var(--mono);background:var(--paper-2);padding:2px 7px;bo
     var incomplete=all.filter(function(s){return s.year!==2569&&!s.fullYear;}).map(function(s){return s.year;});
     var missing=monthYearOrder.filter(function(year){return !all.some(function(s){return s.year===year;});});
     document.getElementById('driveStatus').textContent=(series.length?'กำลังแสดงเส้นผลจริง '+series.length+' ปี':'ยังไม่เลือกเส้นผลจริง')+
-      ' · ติ๊กเพื่อแสดงหรือซ่อนแต่ละปีได้ · เส้นเป้าหมายแสดงตลอด'+
+      ' · สเกลปรับอัตโนมัติตามปีที่เลือก · เส้นเป้าหมายแสดงตลอด'+
       (incomplete.length?' · ปี '+incomplete.join(', ')+' ยังมีข้อมูลถึง '+driveDate(all.find(function(s){return s.year===incomplete[0];}).asOf).split(' ').slice(0,2).join(' ')+' ของแต่ละปีเท่านั้น กำลังรอข้อมูลครบปี':'')+
       (missing.length?' · รอข้อมูลปี '+missing.join(', '):'');
     var W=1080,H=470,L=72,R=140,T=34,B=48,plotW=W-L-R,plotH=H-T-B;
-    var peak=Math.max(md.totalTarget,Number(D.totals.members)||0);
-    all.forEach(function(s){peak=Math.max(peak,s.members);});
+    var peak=Number(md.totalTarget)||0;
+    series.forEach(function(s){s.points.forEach(function(p){peak=Math.max(peak,p.members);});});
     var step=Math.max(5000,Math.ceil(peak/4/5000)*5000),top=step*4;
     function x(date){return L+plotW*drivePosition(date)/12;}
     function y(n){return H-B-plotH*n/top;}
