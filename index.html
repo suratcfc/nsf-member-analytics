@@ -231,7 +231,9 @@ tbody tr:last-child td{border-bottom:0}
 .legend span{font-family:var(--mono);color:var(--ink);font-weight:600;margin-left:4px}
 
 /* ---------- findings ---------- */
-.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
+.fgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:1000px){.fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){.fgrid{grid-template-columns:1fr}}
 .fcard{padding:20px 22px;border-radius:14px;border-left-width:3px;border-left-style:solid}
 .fcard.warn{border-left-color:var(--behind)}
 .fcard.good{border-left-color:var(--ahead)}
@@ -622,7 +624,7 @@ footer code{font-family:var(--mono);background:var(--paper-2);padding:2px 7px;bo
 </footer>
 
 <script src="data/2569.js?v=20260831"></script>
-<script src="data/tableau-live.js?v=55725a69c18a"></script>
+<script src="data/tableau-live.js?v=66c4f0866d11"></script>
 <script>
 (function(){
   'use strict';

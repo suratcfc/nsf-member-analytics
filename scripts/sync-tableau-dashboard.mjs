@@ -447,7 +447,7 @@ function averageMoney(row) {
   return row?.members ? row.money / row.members : 0;
 }
 
-function latestFindings({ totals, channels, campaigns, ages, occupations, regions, displayDate }) {
+function latestFindings({ totals, channels, campaigns, ages, occupations, regions, provinces, genders, months, asOf, displayDate }) {
   const findings = [];
   const overallAverage = totals.members ? totals.money / totals.members : 0;
   const topChannel = channels[0];
@@ -460,11 +460,6 @@ function latestFindings({ totals, channels, campaigns, ages, occupations, region
   const topRegionMembers = regions[0];
   const topRegionMoney = [...regions].sort((a, b) => b.money - a.money)[0];
 
-  findings.push({
-    title: `มัธยฐานเงินงวดแรก ${formatNumber(totals.median)} บาท`,
-    body: `สมาชิกใหม่ ${formatNumber(totals.members)} คน ณ ${displayDate} มีเงินงวดแรกรวม ${formatNumber(totals.money)} บาท เฉลี่ย ${formatNumber(overallAverage)} บาท/คน; มัธยฐาน ${formatNumber(totals.median)} บาท${totals.min === totals.median ? " เท่ากับค่าต่ำสุดของชุดข้อมูล" : ` และค่าต่ำสุด ${formatNumber(totals.min)} บาท`}`,
-    tone: totals.median < overallAverage * 0.5 ? "warn" : "neutral"
-  });
 
   if (topChannel) {
     findings.push({
@@ -514,6 +509,27 @@ function latestFindings({ totals, channels, campaigns, ages, occupations, region
       tone: "neutral"
     });
   }
+
+  const topGender = [...genders].sort((a, b) => b.members - a.members)[0];
+  if (topGender) findings.push({
+    title: `สมาชิกเพศ${topGender.name}มีสัดส่วน ${formatPercent(topGender.members, totals.members)}`,
+    body: `จำนวน ${formatNumber(topGender.members)} คน จากสมาชิกใหม่ทั้งหมด ${formatNumber(totals.members)} คน ณ ${displayDate} ใช้ประกอบการออกแบบการสื่อสารให้เหมาะกับกลุ่มสมาชิก`,
+    tone: "neutral"
+  });
+  const topProvince = [...provinces].filter(row => !row.name.startsWith("จังหวัดอื่นๆ")).sort((a, b) => b.members - a.members)[0];
+  if (topProvince) findings.push({
+    title: `${topProvince.name} มีสมาชิกใหม่สูงสุดรายจังหวัด`,
+    body: `${formatNumber(topProvince.members)} คน คิดเป็น ${formatPercent(topProvince.members, totals.members)} ของสมาชิกใหม่ทั้งหมด เป็นพื้นที่สำคัญสำหรับศึกษาช่องทางเข้าถึงสมาชิก`,
+    tone: "neutral"
+  });
+  const lastDay = new Date(Date.UTC(Number(asOf.slice(0,4)), Number(asOf.slice(5,7)), 0)).getUTCDate();
+  const completeMonths = months.filter(row => row.key < asOf.slice(0,7) || (row.key === asOf.slice(0,7) && Number(asOf.slice(8,10)) === lastDay));
+  const peakMonth = [...completeMonths].sort((a, b) => b.members - a.members)[0];
+  if (peakMonth) findings.push({
+    title: `${peakMonth.label} เป็นเดือนที่มีสมาชิกใหม่สูงสุด`,
+    body: `${formatNumber(peakMonth.members)} คน เมื่อเทียบเฉพาะ ${completeMonths.length} เดือนที่มีข้อมูลครบเดือนในปี ${Number(asOf.slice(0,4))+543} ควรศึกษากิจกรรมและช่องทางในเดือนนี้เพื่อใช้วางแผนต่อ`,
+    tone: "neutral"
+  });
 
   return findings;
 }
@@ -871,6 +887,10 @@ try {
     ages,
     occupations,
     regions,
+    provinces,
+    genders,
+    months,
+    asOf,
     displayDate
   });
   const caveats = [
