@@ -10,6 +10,7 @@ const DEFAULTS = {
 };
 
 const YEAR_AD = 2026;
+const HISTORY_START_YEAR_AD = 2015;
 const YEAR_BE = YEAR_AD + 543;
 const PRIOR_YEAR_AD = YEAR_AD - 1;
 const PRIOR_YEAR_BE = PRIOR_YEAR_AD + 543;
@@ -834,12 +835,12 @@ try {
     months: validateHistoryMonths(priorMonths, priorAsOf, PRIOR_YEAR_AD, priorMembers, priorMoney)
   }];
   // Query one historical year at a time to keep the Tableau workload bounded.
-  for (let year = YEAR_AD - 2; year >= YEAR_AD - 5; year -= 1) {
+  for (let year = YEAR_AD - 2; year >= HISTORY_START_YEAR_AD; year -= 1) {
     historicalYears.push(await queryHistoryYear(token, year, asOf));
   }
 
   const cumulativeYears = [];
-  for (let year = YEAR_AD - 1; year >= YEAR_AD - 5; year -= 1) {
+  for (let year = YEAR_AD - 1; year >= HISTORY_START_YEAR_AD; year -= 1) {
     cumulativeYears.push(await queryCumulativeYear(token, year));
   }
 

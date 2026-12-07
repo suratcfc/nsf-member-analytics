@@ -796,8 +796,8 @@ footer code{font-family:var(--mono);background:var(--paper-2);padding:2px 7px;bo
 
   // ---------- month chart ----------
   // Grouped monthly comparison, anchored to 2569. Missing or misaligned history is never zero-filled here.
-  var monthYearColors = {2569:'#4E93DB',2568:'#8295A7',2567:'#E3B655',2566:'#E38C4A',2565:'#A2AE69',2564:'#D68FA9'};
-  var monthYearOrder = [2569,2568,2567,2566,2565,2564];
+  var monthYearColors = {2569:'#4E93DB',2568:'#8295A7',2567:'#E3B655',2566:'#E38C4A',2565:'#A2AE69',2564:'#D68FA9',2563:'#46B8B0',2562:'#B49AE8',2561:'#DB7373',2560:'#9BB9D6',2559:'#C5AA7B',2558:'#89C59D'};
+  var monthYearOrder = [2569,2568,2567,2566,2565,2564,2563,2562,2561,2560,2559,2558];
   var selectedMonthYears = [2569,2568,2567];
   function monthlySeries(){
     var cutoff = D.meta.periodEnd || '';
@@ -866,10 +866,10 @@ footer code{font-family:var(--mono);background:var(--paper-2);padding:2px 7px;bo
       item.appendChild(document.createTextNode('ปี '+s.year+(s.year===2569?' · ปีหลัก':'')));legend.appendChild(item);
     });
     var measure=metric==='members'?'จำนวนสมาชิกใหม่ (คน)':metric==='money'?'เงินนำส่งงวดแรก (บาท)':'เงินงวดแรกเฉลี่ยต่อคน (บาท/คน)';
-    document.getElementById('hMonth').textContent=measure+' · ปี 2569 เทียบย้อนหลัง 5 ปี';
+    document.getElementById('hMonth').textContent=measure+' · เปรียบเทียบปี 2558–2569';
     var missing=monthYearOrder.filter(function(y){return !all.some(function(s){return s.year===y;});});
     document.getElementById('monthStatus').textContent='กำลังแสดง '+series.length+' ปี · ปี 2569 เป็นปีหลักเสมอ'+
-      (missing.length?' · รอข้อมูล Tableau ปี '+missing.join(', '):' · เลือกเปรียบเทียบได้พร้อมกันสูงสุด 6 ปี');
+      (missing.length?' · รอข้อมูล Tableau ปี '+missing.join(', '):' · เลือกเปรียบเทียบได้พร้อมกันสูงสุด 12 ปี');
     var reference=series.length>1?series[1]:null;
     if(reference) legend.appendChild(el('span','','ป้าย %: ปี 2569 เทียบปี '+reference.year));
     var max=Math.max.apply(null,values) || 1;
@@ -1069,7 +1069,7 @@ footer code{font-family:var(--mono);background:var(--paper-2);padding:2px 7px;bo
     var step=Math.max(5000,Math.ceil(peak/4/5000)*5000),top=step*4;
     function x(date){return L+plotW*drivePosition(date)/12;}
     function y(n){return H-B-plotH*n/top;}
-    var svg='<title>ยอดสมาชิกใหม่สะสม มกราคมถึงธันวาคม เทียบปี 2564–2569 และเส้นเป้าหมาย</title>';
+    var svg='<title>ยอดสมาชิกใหม่สะสม มกราคมถึงธันวาคม เทียบปี 2558–2569 และเส้นเป้าหมาย</title>';
     for(var i=0;i<=4;i++){var yy=y(i*step);svg+='<line class="grid" x1="'+L+'" y1="'+yy+'" x2="'+(W-R)+'" y2="'+yy+'"/><text class="axis" x="'+(L-12)+'" y="'+(yy+4)+'" text-anchor="end">'+nf(i*step)+'</text>';}
     svg+='<text class="axis" x="'+(L-12)+'" y="17" text-anchor="end">คน</text>';
     var mons=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
