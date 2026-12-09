@@ -30,6 +30,9 @@ jobs:
       TABLEAU_PAT_SECRET: ${{ secrets.TABLEAU_PAT_SECRET }}
     steps:
       - uses: actions/checkout@v5
+        with:
+          # Queued runs must use the latest snapshot, not their original trigger commit.
+          ref: main
       - uses: actions/setup-node@v5
         with:
           node-version: "22"
