@@ -1,26 +1,26 @@
 /* Generated from aggregate-only Tableau VDS queries. Do not edit manually. */
 window.NSF_TABLEAU_LIVE = {
   "meta": {
-    "periodEnd": "2026-12-13",
-    "periodLabel": "1 ม.ค. – 13 ธ.ค. 2569",
-    "dataAsOf": "13 ธ.ค. 2569",
-    "summaryAsOf": "13 ธ.ค. 2569",
-    "summaryMembers": 97790,
+    "periodEnd": "2026-12-14",
+    "periodLabel": "1 ม.ค. – 14 ธ.ค. 2569",
+    "dataAsOf": "14 ธ.ค. 2569",
+    "summaryAsOf": "14 ธ.ค. 2569",
+    "summaryMembers": 98355,
     "summarySource": "Tableau · VIEW_BI_DS (VizQL Data Service)",
     "latestSource": "Tableau · VIEW_BI_DS",
     "autoRefresh": "tableau-10m",
-    "comparisonAsOf": "13 ธ.ค. 2568",
+    "comparisonAsOf": "14 ธ.ค. 2568",
     "comparisonBasis": "เดือนที่จบแล้วเทียบเต็มเดือน; เดือนล่าสุดเทียบถึงวันที่เดียวกันของทุกปี",
-    "ageAsOf": "13 ธ.ค. 2569",
-    "ageMembers": 97790,
-    "occupationAsOf": "13 ธ.ค. 2569",
-    "occupationMoneyAsOf": "13 ธ.ค. 2569",
-    "areaAsOf": "13 ธ.ค. 2569",
-    "areaMoneyAsOf": "13 ธ.ค. 2569",
-    "genderStatusAsOf": "13 ธ.ค. 2569",
-    "detailAsOf": "13 ธ.ค. 2569",
-    "campaignAsOf": "13 ธ.ค. 2569",
-    "findingsAsOf": "13 ธ.ค. 2569",
+    "ageAsOf": "14 ธ.ค. 2569",
+    "ageMembers": 98355,
+    "occupationAsOf": "14 ธ.ค. 2569",
+    "occupationMoneyAsOf": "14 ธ.ค. 2569",
+    "areaAsOf": "14 ธ.ค. 2569",
+    "areaMoneyAsOf": "14 ธ.ค. 2569",
+    "genderStatusAsOf": "14 ธ.ค. 2569",
+    "detailAsOf": "14 ธ.ค. 2569",
+    "campaignAsOf": "14 ธ.ค. 2569",
+    "findingsAsOf": "14 ธ.ค. 2569",
     "liveSections": [
       "totals",
       "months",
@@ -43,24 +43,24 @@ window.NSF_TABLEAU_LIVE = {
     ]
   },
   "totals": {
-    "members": 97790,
-    "money": 35427269.85,
-    "avg": 362.28,
+    "members": 98355,
+    "money": 35649772.02,
+    "avg": 362.46,
     "median": 50,
     "min": 50,
     "max": 30000
   },
   "priorYear": {
     "year": 2568,
-    "asOf": "2025-12-13",
-    "members": 130757
+    "asOf": "2025-12-14",
+    "members": 131130
   },
   "memberDrive": {
-    "asOf": "2026-12-13",
+    "asOf": "2026-12-14",
     "pending": {
-      "members": 42110,
+      "members": 42675,
       "from": "2026-08-10",
-      "to": "2026-12-13",
+      "to": "2026-12-14",
       "label": "รอจัดสรรเข้าแคมเปญ"
     }
   },
@@ -70,96 +70,96 @@ window.NSF_TABLEAU_LIVE = {
       "label": "ม.ค.",
       "members": 6387,
       "money": 2121349.76,
-      "memberAsOf": "13 ธ.ค. 2569",
-      "moneyAsOf": "13 ธ.ค. 2569"
+      "memberAsOf": "14 ธ.ค. 2569",
+      "moneyAsOf": "14 ธ.ค. 2569"
     },
     {
       "key": "2026-02",
       "label": "ก.พ.",
       "members": 5230,
       "money": 2053210,
-      "memberAsOf": "13 ธ.ค. 2569",
-      "moneyAsOf": "13 ธ.ค. 2569"
+      "memberAsOf": "14 ธ.ค. 2569",
+      "moneyAsOf": "14 ธ.ค. 2569"
     },
     {
       "key": "2026-03",
       "label": "มี.ค.",
       "members": 8061,
       "money": 2438870.35,
-      "memberAsOf": "13 ธ.ค. 2569",
-      "moneyAsOf": "13 ธ.ค. 2569"
+      "memberAsOf": "14 ธ.ค. 2569",
+      "moneyAsOf": "14 ธ.ค. 2569"
     },
     {
       "key": "2026-04",
       "label": "เม.ย.",
       "members": 7509,
       "money": 3062988.33,
-      "memberAsOf": "13 ธ.ค. 2569",
-      "moneyAsOf": "13 ธ.ค. 2569"
+      "memberAsOf": "14 ธ.ค. 2569",
+      "moneyAsOf": "14 ธ.ค. 2569"
     },
     {
       "key": "2026-05",
       "label": "พ.ค.",
       "members": 9731,
       "money": 3864062,
-      "memberAsOf": "13 ธ.ค. 2569",
-      "moneyAsOf": "13 ธ.ค. 2569"
+      "memberAsOf": "14 ธ.ค. 2569",
+      "moneyAsOf": "14 ธ.ค. 2569"
     },
     {
       "key": "2026-06",
       "label": "มิ.ย.",
       "members": 9306,
       "money": 2409486.98,
-      "memberAsOf": "13 ธ.ค. 2569",
-      "moneyAsOf": "13 ธ.ค. 2569"
+      "memberAsOf": "14 ธ.ค. 2569",
+      "moneyAsOf": "14 ธ.ค. 2569"
     },
     {
       "key": "2026-07",
       "label": "ก.ค.",
       "members": 7886,
       "money": 2622345.55,
-      "memberAsOf": "13 ธ.ค. 2569",
-      "moneyAsOf": "13 ธ.ค. 2569"
+      "memberAsOf": "14 ธ.ค. 2569",
+      "moneyAsOf": "14 ธ.ค. 2569"
     },
     {
       "key": "2026-08",
       "label": "ส.ค.",
       "members": 8535,
       "money": 3851584.5,
-      "memberAsOf": "13 ธ.ค. 2569",
-      "moneyAsOf": "13 ธ.ค. 2569"
+      "memberAsOf": "14 ธ.ค. 2569",
+      "moneyAsOf": "14 ธ.ค. 2569"
     },
     {
       "key": "2026-09",
       "label": "ก.ย.",
       "members": 11953,
       "money": 3634259.58,
-      "memberAsOf": "13 ธ.ค. 2569",
-      "moneyAsOf": "13 ธ.ค. 2569"
+      "memberAsOf": "14 ธ.ค. 2569",
+      "moneyAsOf": "14 ธ.ค. 2569"
     },
     {
       "key": "2026-10",
       "label": "ต.ค.",
       "members": 6568,
       "money": 2926668.08,
-      "memberAsOf": "13 ธ.ค. 2569",
-      "moneyAsOf": "13 ธ.ค. 2569"
+      "memberAsOf": "14 ธ.ค. 2569",
+      "moneyAsOf": "14 ธ.ค. 2569"
     },
     {
       "key": "2026-11",
       "label": "พ.ย.",
       "members": 12402,
       "money": 4000662.72,
-      "memberAsOf": "13 ธ.ค. 2569",
-      "moneyAsOf": "13 ธ.ค. 2569"
+      "memberAsOf": "14 ธ.ค. 2569",
+      "moneyAsOf": "14 ธ.ค. 2569"
     },
     {
       "key": "2026-12",
       "label": "ธ.ค.",
-      "members": 4222,
-      "money": 2441782,
-      "memberAsOf": "13 ธ.ค. 2569",
-      "moneyAsOf": "13 ธ.ค. 2569",
+      "members": 4787,
+      "money": 2664284.17,
+      "memberAsOf": "14 ธ.ค. 2569",
+      "moneyAsOf": "14 ธ.ค. 2569",
       "partial": true
     }
   ],
@@ -169,1251 +169,1251 @@ window.NSF_TABLEAU_LIVE = {
       "label": "ม.ค.",
       "members": 10521,
       "money": 4090190.45,
-      "memberAsOf": "13 ธ.ค. 2568",
-      "moneyAsOf": "13 ธ.ค. 2568"
+      "memberAsOf": "14 ธ.ค. 2568",
+      "moneyAsOf": "14 ธ.ค. 2568"
     },
     {
       "key": "2025-02",
       "label": "ก.พ.",
       "members": 9635,
       "money": 3897809,
-      "memberAsOf": "13 ธ.ค. 2568",
-      "moneyAsOf": "13 ธ.ค. 2568"
+      "memberAsOf": "14 ธ.ค. 2568",
+      "moneyAsOf": "14 ธ.ค. 2568"
     },
     {
       "key": "2025-03",
       "label": "มี.ค.",
       "members": 12173,
       "money": 4138805,
-      "memberAsOf": "13 ธ.ค. 2568",
-      "moneyAsOf": "13 ธ.ค. 2568"
+      "memberAsOf": "14 ธ.ค. 2568",
+      "moneyAsOf": "14 ธ.ค. 2568"
     },
     {
       "key": "2025-04",
       "label": "เม.ย.",
       "members": 10200,
       "money": 3454556,
-      "memberAsOf": "13 ธ.ค. 2568",
-      "moneyAsOf": "13 ธ.ค. 2568"
+      "memberAsOf": "14 ธ.ค. 2568",
+      "moneyAsOf": "14 ธ.ค. 2568"
     },
     {
       "key": "2025-05",
       "label": "พ.ค.",
       "members": 11596,
       "money": 3254890,
-      "memberAsOf": "13 ธ.ค. 2568",
-      "moneyAsOf": "13 ธ.ค. 2568"
+      "memberAsOf": "14 ธ.ค. 2568",
+      "moneyAsOf": "14 ธ.ค. 2568"
     },
     {
       "key": "2025-06",
       "label": "มิ.ย.",
       "members": 12067,
       "money": 2560317.84,
-      "memberAsOf": "13 ธ.ค. 2568",
-      "moneyAsOf": "13 ธ.ค. 2568"
+      "memberAsOf": "14 ธ.ค. 2568",
+      "moneyAsOf": "14 ธ.ค. 2568"
     },
     {
       "key": "2025-07",
       "label": "ก.ค.",
       "members": 10386,
       "money": 2743511.26,
-      "memberAsOf": "13 ธ.ค. 2568",
-      "moneyAsOf": "13 ธ.ค. 2568"
+      "memberAsOf": "14 ธ.ค. 2568",
+      "moneyAsOf": "14 ธ.ค. 2568"
     },
     {
       "key": "2025-08",
       "label": "ส.ค.",
       "members": 15880,
       "money": 3676122,
-      "memberAsOf": "13 ธ.ค. 2568",
-      "moneyAsOf": "13 ธ.ค. 2568"
+      "memberAsOf": "14 ธ.ค. 2568",
+      "moneyAsOf": "14 ธ.ค. 2568"
     },
     {
       "key": "2025-09",
       "label": "ก.ย.",
       "members": 13522,
       "money": 3638536,
-      "memberAsOf": "13 ธ.ค. 2568",
-      "moneyAsOf": "13 ธ.ค. 2568"
+      "memberAsOf": "14 ธ.ค. 2568",
+      "moneyAsOf": "14 ธ.ค. 2568"
     },
     {
       "key": "2025-10",
       "label": "ต.ค.",
       "members": 10437,
       "money": 4176028,
-      "memberAsOf": "13 ธ.ค. 2568",
-      "moneyAsOf": "13 ธ.ค. 2568"
+      "memberAsOf": "14 ธ.ค. 2568",
+      "moneyAsOf": "14 ธ.ค. 2568"
     },
     {
       "key": "2025-11",
       "label": "พ.ย.",
       "members": 10355,
       "money": 5425238.2,
-      "memberAsOf": "13 ธ.ค. 2568",
-      "moneyAsOf": "13 ธ.ค. 2568"
+      "memberAsOf": "14 ธ.ค. 2568",
+      "moneyAsOf": "14 ธ.ค. 2568"
     },
     {
       "key": "2025-12",
       "label": "ธ.ค.",
-      "members": 3985,
-      "money": 2556800.5,
-      "memberAsOf": "13 ธ.ค. 2568",
-      "moneyAsOf": "13 ธ.ค. 2568",
+      "members": 4358,
+      "money": 2739285.5,
+      "memberAsOf": "14 ธ.ค. 2568",
+      "moneyAsOf": "14 ธ.ค. 2568",
       "partial": true
     }
   ],
   "historicalYears": [
     {
       "year": 2568,
-      "asOf": "2025-12-13",
-      "members": 130757,
-      "money": 43612804.25,
+      "asOf": "2025-12-14",
+      "members": 131130,
+      "money": 43795289.25,
       "months": [
         {
           "key": "2025-01",
           "label": "ม.ค.",
           "members": 10521,
           "money": 4090190.45,
-          "memberAsOf": "13 ธ.ค. 2568",
-          "moneyAsOf": "13 ธ.ค. 2568"
+          "memberAsOf": "14 ธ.ค. 2568",
+          "moneyAsOf": "14 ธ.ค. 2568"
         },
         {
           "key": "2025-02",
           "label": "ก.พ.",
           "members": 9635,
           "money": 3897809,
-          "memberAsOf": "13 ธ.ค. 2568",
-          "moneyAsOf": "13 ธ.ค. 2568"
+          "memberAsOf": "14 ธ.ค. 2568",
+          "moneyAsOf": "14 ธ.ค. 2568"
         },
         {
           "key": "2025-03",
           "label": "มี.ค.",
           "members": 12173,
           "money": 4138805,
-          "memberAsOf": "13 ธ.ค. 2568",
-          "moneyAsOf": "13 ธ.ค. 2568"
+          "memberAsOf": "14 ธ.ค. 2568",
+          "moneyAsOf": "14 ธ.ค. 2568"
         },
         {
           "key": "2025-04",
           "label": "เม.ย.",
           "members": 10200,
           "money": 3454556,
-          "memberAsOf": "13 ธ.ค. 2568",
-          "moneyAsOf": "13 ธ.ค. 2568"
+          "memberAsOf": "14 ธ.ค. 2568",
+          "moneyAsOf": "14 ธ.ค. 2568"
         },
         {
           "key": "2025-05",
           "label": "พ.ค.",
           "members": 11596,
           "money": 3254890,
-          "memberAsOf": "13 ธ.ค. 2568",
-          "moneyAsOf": "13 ธ.ค. 2568"
+          "memberAsOf": "14 ธ.ค. 2568",
+          "moneyAsOf": "14 ธ.ค. 2568"
         },
         {
           "key": "2025-06",
           "label": "มิ.ย.",
           "members": 12067,
           "money": 2560317.84,
-          "memberAsOf": "13 ธ.ค. 2568",
-          "moneyAsOf": "13 ธ.ค. 2568"
+          "memberAsOf": "14 ธ.ค. 2568",
+          "moneyAsOf": "14 ธ.ค. 2568"
         },
         {
           "key": "2025-07",
           "label": "ก.ค.",
           "members": 10386,
           "money": 2743511.26,
-          "memberAsOf": "13 ธ.ค. 2568",
-          "moneyAsOf": "13 ธ.ค. 2568"
+          "memberAsOf": "14 ธ.ค. 2568",
+          "moneyAsOf": "14 ธ.ค. 2568"
         },
         {
           "key": "2025-08",
           "label": "ส.ค.",
           "members": 15880,
           "money": 3676122,
-          "memberAsOf": "13 ธ.ค. 2568",
-          "moneyAsOf": "13 ธ.ค. 2568"
+          "memberAsOf": "14 ธ.ค. 2568",
+          "moneyAsOf": "14 ธ.ค. 2568"
         },
         {
           "key": "2025-09",
           "label": "ก.ย.",
           "members": 13522,
           "money": 3638536,
-          "memberAsOf": "13 ธ.ค. 2568",
-          "moneyAsOf": "13 ธ.ค. 2568"
+          "memberAsOf": "14 ธ.ค. 2568",
+          "moneyAsOf": "14 ธ.ค. 2568"
         },
         {
           "key": "2025-10",
           "label": "ต.ค.",
           "members": 10437,
           "money": 4176028,
-          "memberAsOf": "13 ธ.ค. 2568",
-          "moneyAsOf": "13 ธ.ค. 2568"
+          "memberAsOf": "14 ธ.ค. 2568",
+          "moneyAsOf": "14 ธ.ค. 2568"
         },
         {
           "key": "2025-11",
           "label": "พ.ย.",
           "members": 10355,
           "money": 5425238.2,
-          "memberAsOf": "13 ธ.ค. 2568",
-          "moneyAsOf": "13 ธ.ค. 2568"
+          "memberAsOf": "14 ธ.ค. 2568",
+          "moneyAsOf": "14 ธ.ค. 2568"
         },
         {
           "key": "2025-12",
           "label": "ธ.ค.",
-          "members": 3985,
-          "money": 2556800.5,
-          "memberAsOf": "13 ธ.ค. 2568",
-          "moneyAsOf": "13 ธ.ค. 2568",
+          "members": 4358,
+          "money": 2739285.5,
+          "memberAsOf": "14 ธ.ค. 2568",
+          "moneyAsOf": "14 ธ.ค. 2568",
           "partial": true
         }
       ]
     },
     {
       "year": 2567,
-      "asOf": "2024-12-13",
-      "members": 129470,
-      "money": 48607595.89,
+      "asOf": "2024-12-14",
+      "members": 129662,
+      "money": 48916764.89,
       "months": [
         {
           "key": "2024-01",
           "label": "ม.ค.",
           "members": 6982,
           "money": 3546502.17,
-          "memberAsOf": "13 ธ.ค. 2567",
-          "moneyAsOf": "13 ธ.ค. 2567"
+          "memberAsOf": "14 ธ.ค. 2567",
+          "moneyAsOf": "14 ธ.ค. 2567"
         },
         {
           "key": "2024-02",
           "label": "ก.พ.",
           "members": 6693,
           "money": 3896396.26,
-          "memberAsOf": "13 ธ.ค. 2567",
-          "moneyAsOf": "13 ธ.ค. 2567"
+          "memberAsOf": "14 ธ.ค. 2567",
+          "moneyAsOf": "14 ธ.ค. 2567"
         },
         {
           "key": "2024-03",
           "label": "มี.ค.",
           "members": 5126,
           "money": 2894323,
-          "memberAsOf": "13 ธ.ค. 2567",
-          "moneyAsOf": "13 ธ.ค. 2567"
+          "memberAsOf": "14 ธ.ค. 2567",
+          "moneyAsOf": "14 ธ.ค. 2567"
         },
         {
           "key": "2024-04",
           "label": "เม.ย.",
           "members": 5722,
           "money": 2384770.34,
-          "memberAsOf": "13 ธ.ค. 2567",
-          "moneyAsOf": "13 ธ.ค. 2567"
+          "memberAsOf": "14 ธ.ค. 2567",
+          "moneyAsOf": "14 ธ.ค. 2567"
         },
         {
           "key": "2024-05",
           "label": "พ.ค.",
           "members": 13295,
           "money": 4165616.21,
-          "memberAsOf": "13 ธ.ค. 2567",
-          "moneyAsOf": "13 ธ.ค. 2567"
+          "memberAsOf": "14 ธ.ค. 2567",
+          "moneyAsOf": "14 ธ.ค. 2567"
         },
         {
           "key": "2024-06",
           "label": "มิ.ย.",
           "members": 12050,
           "money": 5064512,
-          "memberAsOf": "13 ธ.ค. 2567",
-          "moneyAsOf": "13 ธ.ค. 2567"
+          "memberAsOf": "14 ธ.ค. 2567",
+          "moneyAsOf": "14 ธ.ค. 2567"
         },
         {
           "key": "2024-07",
           "label": "ก.ค.",
           "members": 11521,
           "money": 6075669.93,
-          "memberAsOf": "13 ธ.ค. 2567",
-          "moneyAsOf": "13 ธ.ค. 2567"
+          "memberAsOf": "14 ธ.ค. 2567",
+          "moneyAsOf": "14 ธ.ค. 2567"
         },
         {
           "key": "2024-08",
           "label": "ส.ค.",
           "members": 14436,
           "money": 4254975.73,
-          "memberAsOf": "13 ธ.ค. 2567",
-          "moneyAsOf": "13 ธ.ค. 2567"
+          "memberAsOf": "14 ธ.ค. 2567",
+          "moneyAsOf": "14 ธ.ค. 2567"
         },
         {
           "key": "2024-09",
           "label": "ก.ย.",
           "members": 24980,
           "money": 5303150,
-          "memberAsOf": "13 ธ.ค. 2567",
-          "moneyAsOf": "13 ธ.ค. 2567"
+          "memberAsOf": "14 ธ.ค. 2567",
+          "moneyAsOf": "14 ธ.ค. 2567"
         },
         {
           "key": "2024-10",
           "label": "ต.ค.",
           "members": 15088,
           "money": 4214385,
-          "memberAsOf": "13 ธ.ค. 2567",
-          "moneyAsOf": "13 ธ.ค. 2567"
+          "memberAsOf": "14 ธ.ค. 2567",
+          "moneyAsOf": "14 ธ.ค. 2567"
         },
         {
           "key": "2024-11",
           "label": "พ.ย.",
           "members": 9944,
           "money": 4366695,
-          "memberAsOf": "13 ธ.ค. 2567",
-          "moneyAsOf": "13 ธ.ค. 2567"
+          "memberAsOf": "14 ธ.ค. 2567",
+          "moneyAsOf": "14 ธ.ค. 2567"
         },
         {
           "key": "2024-12",
           "label": "ธ.ค.",
-          "members": 3633,
-          "money": 2440600.25,
-          "memberAsOf": "13 ธ.ค. 2567",
-          "moneyAsOf": "13 ธ.ค. 2567",
+          "members": 3825,
+          "money": 2749769.25,
+          "memberAsOf": "14 ธ.ค. 2567",
+          "moneyAsOf": "14 ธ.ค. 2567",
           "partial": true
         }
       ]
     },
     {
       "year": 2566,
-      "asOf": "2023-12-13",
-      "members": 53894,
-      "money": 33487384.9,
+      "asOf": "2023-12-14",
+      "members": 54279,
+      "money": 33839322.9,
       "months": [
         {
           "key": "2023-01",
           "label": "ม.ค.",
           "members": 2028,
           "money": 2455371.16,
-          "memberAsOf": "13 ธ.ค. 2566",
-          "moneyAsOf": "13 ธ.ค. 2566"
+          "memberAsOf": "14 ธ.ค. 2566",
+          "moneyAsOf": "14 ธ.ค. 2566"
         },
         {
           "key": "2023-02",
           "label": "ก.พ.",
           "members": 1925,
           "money": 2623186,
-          "memberAsOf": "13 ธ.ค. 2566",
-          "moneyAsOf": "13 ธ.ค. 2566"
+          "memberAsOf": "14 ธ.ค. 2566",
+          "moneyAsOf": "14 ธ.ค. 2566"
         },
         {
           "key": "2023-03",
           "label": "มี.ค.",
           "members": 2682,
           "money": 3622122,
-          "memberAsOf": "13 ธ.ค. 2566",
-          "moneyAsOf": "13 ธ.ค. 2566"
+          "memberAsOf": "14 ธ.ค. 2566",
+          "moneyAsOf": "14 ธ.ค. 2566"
         },
         {
           "key": "2023-04",
           "label": "เม.ย.",
           "members": 2479,
           "money": 3144213.95,
-          "memberAsOf": "13 ธ.ค. 2566",
-          "moneyAsOf": "13 ธ.ค. 2566"
+          "memberAsOf": "14 ธ.ค. 2566",
+          "moneyAsOf": "14 ธ.ค. 2566"
         },
         {
           "key": "2023-05",
           "label": "พ.ค.",
           "members": 3398,
           "money": 2611724,
-          "memberAsOf": "13 ธ.ค. 2566",
-          "moneyAsOf": "13 ธ.ค. 2566"
+          "memberAsOf": "14 ธ.ค. 2566",
+          "moneyAsOf": "14 ธ.ค. 2566"
         },
         {
           "key": "2023-06",
           "label": "มิ.ย.",
           "members": 3026,
           "money": 2554332.19,
-          "memberAsOf": "13 ธ.ค. 2566",
-          "moneyAsOf": "13 ธ.ค. 2566"
+          "memberAsOf": "14 ธ.ค. 2566",
+          "moneyAsOf": "14 ธ.ค. 2566"
         },
         {
           "key": "2023-07",
           "label": "ก.ค.",
           "members": 4377,
           "money": 2148574.34,
-          "memberAsOf": "13 ธ.ค. 2566",
-          "moneyAsOf": "13 ธ.ค. 2566"
+          "memberAsOf": "14 ธ.ค. 2566",
+          "moneyAsOf": "14 ธ.ค. 2566"
         },
         {
           "key": "2023-08",
           "label": "ส.ค.",
           "members": 4588,
           "money": 2567793,
-          "memberAsOf": "13 ธ.ค. 2566",
-          "moneyAsOf": "13 ธ.ค. 2566"
+          "memberAsOf": "14 ธ.ค. 2566",
+          "moneyAsOf": "14 ธ.ค. 2566"
         },
         {
           "key": "2023-09",
           "label": "ก.ย.",
           "members": 11491,
           "money": 3550031.5,
-          "memberAsOf": "13 ธ.ค. 2566",
-          "moneyAsOf": "13 ธ.ค. 2566"
+          "memberAsOf": "14 ธ.ค. 2566",
+          "moneyAsOf": "14 ธ.ค. 2566"
         },
         {
           "key": "2023-10",
           "label": "ต.ค.",
           "members": 9017,
           "money": 3036197.77,
-          "memberAsOf": "13 ธ.ค. 2566",
-          "moneyAsOf": "13 ธ.ค. 2566"
+          "memberAsOf": "14 ธ.ค. 2566",
+          "moneyAsOf": "14 ธ.ค. 2566"
         },
         {
           "key": "2023-11",
           "label": "พ.ย.",
           "members": 6013,
           "money": 3117577.99,
-          "memberAsOf": "13 ธ.ค. 2566",
-          "moneyAsOf": "13 ธ.ค. 2566"
+          "memberAsOf": "14 ธ.ค. 2566",
+          "moneyAsOf": "14 ธ.ค. 2566"
         },
         {
           "key": "2023-12",
           "label": "ธ.ค.",
-          "members": 2870,
-          "money": 2056261,
-          "memberAsOf": "13 ธ.ค. 2566",
-          "moneyAsOf": "13 ธ.ค. 2566",
+          "members": 3255,
+          "money": 2408199,
+          "memberAsOf": "14 ธ.ค. 2566",
+          "moneyAsOf": "14 ธ.ค. 2566",
           "partial": true
         }
       ]
     },
     {
       "year": 2565,
-      "asOf": "2022-12-13",
-      "members": 56312,
-      "money": 24178352.76,
+      "asOf": "2022-12-14",
+      "members": 56389,
+      "money": 24275702.76,
       "months": [
         {
           "key": "2022-01",
           "label": "ม.ค.",
           "members": 3975,
           "money": 2153661,
-          "memberAsOf": "13 ธ.ค. 2565",
-          "moneyAsOf": "13 ธ.ค. 2565"
+          "memberAsOf": "14 ธ.ค. 2565",
+          "moneyAsOf": "14 ธ.ค. 2565"
         },
         {
           "key": "2022-02",
           "label": "ก.พ.",
           "members": 4547,
           "money": 2085047.08,
-          "memberAsOf": "13 ธ.ค. 2565",
-          "moneyAsOf": "13 ธ.ค. 2565"
+          "memberAsOf": "14 ธ.ค. 2565",
+          "moneyAsOf": "14 ธ.ค. 2565"
         },
         {
           "key": "2022-03",
           "label": "มี.ค.",
           "members": 8336,
           "money": 2789758,
-          "memberAsOf": "13 ธ.ค. 2565",
-          "moneyAsOf": "13 ธ.ค. 2565"
+          "memberAsOf": "14 ธ.ค. 2565",
+          "moneyAsOf": "14 ธ.ค. 2565"
         },
         {
           "key": "2022-04",
           "label": "เม.ย.",
           "members": 3635,
           "money": 1875004,
-          "memberAsOf": "13 ธ.ค. 2565",
-          "moneyAsOf": "13 ธ.ค. 2565"
+          "memberAsOf": "14 ธ.ค. 2565",
+          "moneyAsOf": "14 ธ.ค. 2565"
         },
         {
           "key": "2022-05",
           "label": "พ.ค.",
           "members": 3878,
           "money": 1800174.41,
-          "memberAsOf": "13 ธ.ค. 2565",
-          "moneyAsOf": "13 ธ.ค. 2565"
+          "memberAsOf": "14 ธ.ค. 2565",
+          "moneyAsOf": "14 ธ.ค. 2565"
         },
         {
           "key": "2022-06",
           "label": "มิ.ย.",
           "members": 3599,
           "money": 1428355.8,
-          "memberAsOf": "13 ธ.ค. 2565",
-          "moneyAsOf": "13 ธ.ค. 2565"
+          "memberAsOf": "14 ธ.ค. 2565",
+          "moneyAsOf": "14 ธ.ค. 2565"
         },
         {
           "key": "2022-07",
           "label": "ก.ค.",
           "members": 3783,
           "money": 2291454.5,
-          "memberAsOf": "13 ธ.ค. 2565",
-          "moneyAsOf": "13 ธ.ค. 2565"
+          "memberAsOf": "14 ธ.ค. 2565",
+          "moneyAsOf": "14 ธ.ค. 2565"
         },
         {
           "key": "2022-08",
           "label": "ส.ค.",
           "members": 5858,
           "money": 2382483,
-          "memberAsOf": "13 ธ.ค. 2565",
-          "moneyAsOf": "13 ธ.ค. 2565"
+          "memberAsOf": "14 ธ.ค. 2565",
+          "moneyAsOf": "14 ธ.ค. 2565"
         },
         {
           "key": "2022-09",
           "label": "ก.ย.",
           "members": 12811,
           "money": 2476777,
-          "memberAsOf": "13 ธ.ค. 2565",
-          "moneyAsOf": "13 ธ.ค. 2565"
+          "memberAsOf": "14 ธ.ค. 2565",
+          "moneyAsOf": "14 ธ.ค. 2565"
         },
         {
           "key": "2022-10",
           "label": "ต.ค.",
           "members": 2408,
           "money": 1870535.97,
-          "memberAsOf": "13 ธ.ค. 2565",
-          "moneyAsOf": "13 ธ.ค. 2565"
+          "memberAsOf": "14 ธ.ค. 2565",
+          "moneyAsOf": "14 ธ.ค. 2565"
         },
         {
           "key": "2022-11",
           "label": "พ.ย.",
           "members": 2688,
           "money": 1996073,
-          "memberAsOf": "13 ธ.ค. 2565",
-          "moneyAsOf": "13 ธ.ค. 2565"
+          "memberAsOf": "14 ธ.ค. 2565",
+          "moneyAsOf": "14 ธ.ค. 2565"
         },
         {
           "key": "2022-12",
           "label": "ธ.ค.",
-          "members": 794,
-          "money": 1029029,
-          "memberAsOf": "13 ธ.ค. 2565",
-          "moneyAsOf": "13 ธ.ค. 2565",
+          "members": 871,
+          "money": 1126379,
+          "memberAsOf": "14 ธ.ค. 2565",
+          "moneyAsOf": "14 ธ.ค. 2565",
           "partial": true
         }
       ]
     },
     {
       "year": 2564,
-      "asOf": "2021-12-13",
-      "members": 60248,
-      "money": 31162686.64,
+      "asOf": "2021-12-14",
+      "members": 60312,
+      "money": 31266196.64,
       "months": [
         {
           "key": "2021-01",
           "label": "ม.ค.",
           "members": 3892,
           "money": 3153537.02,
-          "memberAsOf": "13 ธ.ค. 2564",
-          "moneyAsOf": "13 ธ.ค. 2564"
+          "memberAsOf": "14 ธ.ค. 2564",
+          "moneyAsOf": "14 ธ.ค. 2564"
         },
         {
           "key": "2021-02",
           "label": "ก.พ.",
           "members": 3844,
           "money": 2191275.8,
-          "memberAsOf": "13 ธ.ค. 2564",
-          "moneyAsOf": "13 ธ.ค. 2564"
+          "memberAsOf": "14 ธ.ค. 2564",
+          "moneyAsOf": "14 ธ.ค. 2564"
         },
         {
           "key": "2021-03",
           "label": "มี.ค.",
           "members": 6261,
           "money": 4869125.1,
-          "memberAsOf": "13 ธ.ค. 2564",
-          "moneyAsOf": "13 ธ.ค. 2564"
+          "memberAsOf": "14 ธ.ค. 2564",
+          "moneyAsOf": "14 ธ.ค. 2564"
         },
         {
           "key": "2021-04",
           "label": "เม.ย.",
           "members": 4013,
           "money": 2905526,
-          "memberAsOf": "13 ธ.ค. 2564",
-          "moneyAsOf": "13 ธ.ค. 2564"
+          "memberAsOf": "14 ธ.ค. 2564",
+          "moneyAsOf": "14 ธ.ค. 2564"
         },
         {
           "key": "2021-05",
           "label": "พ.ค.",
           "members": 2014,
           "money": 2443224,
-          "memberAsOf": "13 ธ.ค. 2564",
-          "moneyAsOf": "13 ธ.ค. 2564"
+          "memberAsOf": "14 ธ.ค. 2564",
+          "moneyAsOf": "14 ธ.ค. 2564"
         },
         {
           "key": "2021-06",
           "label": "มิ.ย.",
           "members": 7819,
           "money": 2423299,
-          "memberAsOf": "13 ธ.ค. 2564",
-          "moneyAsOf": "13 ธ.ค. 2564"
+          "memberAsOf": "14 ธ.ค. 2564",
+          "moneyAsOf": "14 ธ.ค. 2564"
         },
         {
           "key": "2021-07",
           "label": "ก.ค.",
           "members": 12862,
           "money": 3313048.56,
-          "memberAsOf": "13 ธ.ค. 2564",
-          "moneyAsOf": "13 ธ.ค. 2564"
+          "memberAsOf": "14 ธ.ค. 2564",
+          "moneyAsOf": "14 ธ.ค. 2564"
         },
         {
           "key": "2021-08",
           "label": "ส.ค.",
           "members": 7099,
           "money": 2226042.01,
-          "memberAsOf": "13 ธ.ค. 2564",
-          "moneyAsOf": "13 ธ.ค. 2564"
+          "memberAsOf": "14 ธ.ค. 2564",
+          "moneyAsOf": "14 ธ.ค. 2564"
         },
         {
           "key": "2021-09",
           "label": "ก.ย.",
           "members": 6652,
           "money": 2302738.11,
-          "memberAsOf": "13 ธ.ค. 2564",
-          "moneyAsOf": "13 ธ.ค. 2564"
+          "memberAsOf": "14 ธ.ค. 2564",
+          "moneyAsOf": "14 ธ.ค. 2564"
         },
         {
           "key": "2021-10",
           "label": "ต.ค.",
           "members": 2969,
           "money": 2238954,
-          "memberAsOf": "13 ธ.ค. 2564",
-          "moneyAsOf": "13 ธ.ค. 2564"
+          "memberAsOf": "14 ธ.ค. 2564",
+          "moneyAsOf": "14 ธ.ค. 2564"
         },
         {
           "key": "2021-11",
           "label": "พ.ย.",
           "members": 2176,
           "money": 2053138.04,
-          "memberAsOf": "13 ธ.ค. 2564",
-          "moneyAsOf": "13 ธ.ค. 2564"
+          "memberAsOf": "14 ธ.ค. 2564",
+          "moneyAsOf": "14 ธ.ค. 2564"
         },
         {
           "key": "2021-12",
           "label": "ธ.ค.",
-          "members": 647,
-          "money": 1042779,
-          "memberAsOf": "13 ธ.ค. 2564",
-          "moneyAsOf": "13 ธ.ค. 2564",
+          "members": 711,
+          "money": 1146289,
+          "memberAsOf": "14 ธ.ค. 2564",
+          "moneyAsOf": "14 ธ.ค. 2564",
           "partial": true
         }
       ]
     },
     {
       "year": 2563,
-      "asOf": "2020-12-13",
-      "members": 58103,
-      "money": 31349291.47,
+      "asOf": "2020-12-14",
+      "members": 58242,
+      "money": 31546551.47,
       "months": [
         {
           "key": "2020-01",
           "label": "ม.ค.",
           "members": 10897,
           "money": 4332045,
-          "memberAsOf": "13 ธ.ค. 2563",
-          "moneyAsOf": "13 ธ.ค. 2563"
+          "memberAsOf": "14 ธ.ค. 2563",
+          "moneyAsOf": "14 ธ.ค. 2563"
         },
         {
           "key": "2020-02",
           "label": "ก.พ.",
           "members": 6595,
           "money": 3151104,
-          "memberAsOf": "13 ธ.ค. 2563",
-          "moneyAsOf": "13 ธ.ค. 2563"
+          "memberAsOf": "14 ธ.ค. 2563",
+          "moneyAsOf": "14 ธ.ค. 2563"
         },
         {
           "key": "2020-03",
           "label": "มี.ค.",
           "members": 5415,
           "money": 2507940.97,
-          "memberAsOf": "13 ธ.ค. 2563",
-          "moneyAsOf": "13 ธ.ค. 2563"
+          "memberAsOf": "14 ธ.ค. 2563",
+          "moneyAsOf": "14 ธ.ค. 2563"
         },
         {
           "key": "2020-04",
           "label": "เม.ย.",
           "members": 3498,
           "money": 1713424,
-          "memberAsOf": "13 ธ.ค. 2563",
-          "moneyAsOf": "13 ธ.ค. 2563"
+          "memberAsOf": "14 ธ.ค. 2563",
+          "moneyAsOf": "14 ธ.ค. 2563"
         },
         {
           "key": "2020-05",
           "label": "พ.ค.",
           "members": 5178,
           "money": 2027284.37,
-          "memberAsOf": "13 ธ.ค. 2563",
-          "moneyAsOf": "13 ธ.ค. 2563"
+          "memberAsOf": "14 ธ.ค. 2563",
+          "moneyAsOf": "14 ธ.ค. 2563"
         },
         {
           "key": "2020-06",
           "label": "มิ.ย.",
           "members": 4203,
           "money": 2306072,
-          "memberAsOf": "13 ธ.ค. 2563",
-          "moneyAsOf": "13 ธ.ค. 2563"
+          "memberAsOf": "14 ธ.ค. 2563",
+          "moneyAsOf": "14 ธ.ค. 2563"
         },
         {
           "key": "2020-07",
           "label": "ก.ค.",
           "members": 4694,
           "money": 2490586,
-          "memberAsOf": "13 ธ.ค. 2563",
-          "moneyAsOf": "13 ธ.ค. 2563"
+          "memberAsOf": "14 ธ.ค. 2563",
+          "moneyAsOf": "14 ธ.ค. 2563"
         },
         {
           "key": "2020-08",
           "label": "ส.ค.",
           "members": 4877,
           "money": 2728776,
-          "memberAsOf": "13 ธ.ค. 2563",
-          "moneyAsOf": "13 ธ.ค. 2563"
+          "memberAsOf": "14 ธ.ค. 2563",
+          "moneyAsOf": "14 ธ.ค. 2563"
         },
         {
           "key": "2020-09",
           "label": "ก.ย.",
           "members": 4085,
           "money": 1997320,
-          "memberAsOf": "13 ธ.ค. 2563",
-          "moneyAsOf": "13 ธ.ค. 2563"
+          "memberAsOf": "14 ธ.ค. 2563",
+          "moneyAsOf": "14 ธ.ค. 2563"
         },
         {
           "key": "2020-10",
           "label": "ต.ค.",
           "members": 2980,
           "money": 2045200.5,
-          "memberAsOf": "13 ธ.ค. 2563",
-          "moneyAsOf": "13 ธ.ค. 2563"
+          "memberAsOf": "14 ธ.ค. 2563",
+          "moneyAsOf": "14 ธ.ค. 2563"
         },
         {
           "key": "2020-11",
           "label": "พ.ย.",
           "members": 4636,
           "money": 4383238.63,
-          "memberAsOf": "13 ธ.ค. 2563",
-          "moneyAsOf": "13 ธ.ค. 2563"
+          "memberAsOf": "14 ธ.ค. 2563",
+          "moneyAsOf": "14 ธ.ค. 2563"
         },
         {
           "key": "2020-12",
           "label": "ธ.ค.",
-          "members": 1045,
-          "money": 1666300,
-          "memberAsOf": "13 ธ.ค. 2563",
-          "moneyAsOf": "13 ธ.ค. 2563",
+          "members": 1184,
+          "money": 1863560,
+          "memberAsOf": "14 ธ.ค. 2563",
+          "moneyAsOf": "14 ธ.ค. 2563",
           "partial": true
         }
       ]
     },
     {
       "year": 2562,
-      "asOf": "2019-12-13",
-      "members": 1713691,
-      "money": 290122058.27,
+      "asOf": "2019-12-14",
+      "members": 1713729,
+      "money": 290273558.27,
       "months": [
         {
           "key": "2019-01",
           "label": "ม.ค.",
           "members": 7843,
           "money": 4650659.11,
-          "memberAsOf": "13 ธ.ค. 2562",
-          "moneyAsOf": "13 ธ.ค. 2562"
+          "memberAsOf": "14 ธ.ค. 2562",
+          "moneyAsOf": "14 ธ.ค. 2562"
         },
         {
           "key": "2019-02",
           "label": "ก.พ.",
           "members": 16203,
           "money": 5441860.25,
-          "memberAsOf": "13 ธ.ค. 2562",
-          "moneyAsOf": "13 ธ.ค. 2562"
+          "memberAsOf": "14 ธ.ค. 2562",
+          "moneyAsOf": "14 ธ.ค. 2562"
         },
         {
           "key": "2019-03",
           "label": "มี.ค.",
           "members": 37167,
           "money": 12178763.7,
-          "memberAsOf": "13 ธ.ค. 2562",
-          "moneyAsOf": "13 ธ.ค. 2562"
+          "memberAsOf": "14 ธ.ค. 2562",
+          "moneyAsOf": "14 ธ.ค. 2562"
         },
         {
           "key": "2019-04",
           "label": "เม.ย.",
           "members": 84615,
           "money": 18113916,
-          "memberAsOf": "13 ธ.ค. 2562",
-          "moneyAsOf": "13 ธ.ค. 2562"
+          "memberAsOf": "14 ธ.ค. 2562",
+          "moneyAsOf": "14 ธ.ค. 2562"
         },
         {
           "key": "2019-05",
           "label": "พ.ค.",
           "members": 219920,
           "money": 38661340,
-          "memberAsOf": "13 ธ.ค. 2562",
-          "moneyAsOf": "13 ธ.ค. 2562"
+          "memberAsOf": "14 ธ.ค. 2562",
+          "moneyAsOf": "14 ธ.ค. 2562"
         },
         {
           "key": "2019-06",
           "label": "มิ.ย.",
           "members": 416198,
           "money": 64420409,
-          "memberAsOf": "13 ธ.ค. 2562",
-          "moneyAsOf": "13 ธ.ค. 2562"
+          "memberAsOf": "14 ธ.ค. 2562",
+          "moneyAsOf": "14 ธ.ค. 2562"
         },
         {
           "key": "2019-07",
           "label": "ก.ค.",
           "members": 376087,
           "money": 58110475.5,
-          "memberAsOf": "13 ธ.ค. 2562",
-          "moneyAsOf": "13 ธ.ค. 2562"
+          "memberAsOf": "14 ธ.ค. 2562",
+          "moneyAsOf": "14 ธ.ค. 2562"
         },
         {
           "key": "2019-08",
           "label": "ส.ค.",
           "members": 247539,
           "money": 34144447,
-          "memberAsOf": "13 ธ.ค. 2562",
-          "moneyAsOf": "13 ธ.ค. 2562"
+          "memberAsOf": "14 ธ.ค. 2562",
+          "moneyAsOf": "14 ธ.ค. 2562"
         },
         {
           "key": "2019-09",
           "label": "ก.ย.",
           "members": 199264,
           "money": 26601853,
-          "memberAsOf": "13 ธ.ค. 2562",
-          "moneyAsOf": "13 ธ.ค. 2562"
+          "memberAsOf": "14 ธ.ค. 2562",
+          "moneyAsOf": "14 ธ.ค. 2562"
         },
         {
           "key": "2019-10",
           "label": "ต.ค.",
           "members": 71664,
           "money": 15318177.7,
-          "memberAsOf": "13 ธ.ค. 2562",
-          "moneyAsOf": "13 ธ.ค. 2562"
+          "memberAsOf": "14 ธ.ค. 2562",
+          "moneyAsOf": "14 ธ.ค. 2562"
         },
         {
           "key": "2019-11",
           "label": "พ.ย.",
           "members": 30914,
           "money": 10165644.22,
-          "memberAsOf": "13 ธ.ค. 2562",
-          "moneyAsOf": "13 ธ.ค. 2562"
+          "memberAsOf": "14 ธ.ค. 2562",
+          "moneyAsOf": "14 ธ.ค. 2562"
         },
         {
           "key": "2019-12",
           "label": "ธ.ค.",
-          "members": 6277,
-          "money": 2314512.79,
-          "memberAsOf": "13 ธ.ค. 2562",
-          "moneyAsOf": "13 ธ.ค. 2562",
+          "members": 6315,
+          "money": 2466012.79,
+          "memberAsOf": "14 ธ.ค. 2562",
+          "moneyAsOf": "14 ธ.ค. 2562",
           "partial": true
         }
       ]
     },
     {
       "year": 2561,
-      "asOf": "2018-12-13",
-      "members": 58895,
-      "money": 37786689,
+      "asOf": "2018-12-14",
+      "members": 59270,
+      "money": 38423639,
       "months": [
         {
           "key": "2018-01",
           "label": "ม.ค.",
           "members": 1809,
           "money": 1382139,
-          "memberAsOf": "13 ธ.ค. 2561",
-          "moneyAsOf": "13 ธ.ค. 2561"
+          "memberAsOf": "14 ธ.ค. 2561",
+          "moneyAsOf": "14 ธ.ค. 2561"
         },
         {
           "key": "2018-02",
           "label": "ก.พ.",
           "members": 2298,
           "money": 1292710,
-          "memberAsOf": "13 ธ.ค. 2561",
-          "moneyAsOf": "13 ธ.ค. 2561"
+          "memberAsOf": "14 ธ.ค. 2561",
+          "moneyAsOf": "14 ธ.ค. 2561"
         },
         {
           "key": "2018-03",
           "label": "มี.ค.",
           "members": 4787,
           "money": 2785192,
-          "memberAsOf": "13 ธ.ค. 2561",
-          "moneyAsOf": "13 ธ.ค. 2561"
+          "memberAsOf": "14 ธ.ค. 2561",
+          "moneyAsOf": "14 ธ.ค. 2561"
         },
         {
           "key": "2018-04",
           "label": "เม.ย.",
           "members": 3910,
           "money": 2299820,
-          "memberAsOf": "13 ธ.ค. 2561",
-          "moneyAsOf": "13 ธ.ค. 2561"
+          "memberAsOf": "14 ธ.ค. 2561",
+          "moneyAsOf": "14 ธ.ค. 2561"
         },
         {
           "key": "2018-05",
           "label": "พ.ค.",
           "members": 3039,
           "money": 2149090,
-          "memberAsOf": "13 ธ.ค. 2561",
-          "moneyAsOf": "13 ธ.ค. 2561"
+          "memberAsOf": "14 ธ.ค. 2561",
+          "moneyAsOf": "14 ธ.ค. 2561"
         },
         {
           "key": "2018-06",
           "label": "มิ.ย.",
           "members": 3950,
           "money": 2634140,
-          "memberAsOf": "13 ธ.ค. 2561",
-          "moneyAsOf": "13 ธ.ค. 2561"
+          "memberAsOf": "14 ธ.ค. 2561",
+          "moneyAsOf": "14 ธ.ค. 2561"
         },
         {
           "key": "2018-07",
           "label": "ก.ค.",
           "members": 5167,
           "money": 2914030,
-          "memberAsOf": "13 ธ.ค. 2561",
-          "moneyAsOf": "13 ธ.ค. 2561"
+          "memberAsOf": "14 ธ.ค. 2561",
+          "moneyAsOf": "14 ธ.ค. 2561"
         },
         {
           "key": "2018-08",
           "label": "ส.ค.",
           "members": 11737,
           "money": 7931174,
-          "memberAsOf": "13 ธ.ค. 2561",
-          "moneyAsOf": "13 ธ.ค. 2561"
+          "memberAsOf": "14 ธ.ค. 2561",
+          "moneyAsOf": "14 ธ.ค. 2561"
         },
         {
           "key": "2018-09",
           "label": "ก.ย.",
           "members": 10648,
           "money": 4608437,
-          "memberAsOf": "13 ธ.ค. 2561",
-          "moneyAsOf": "13 ธ.ค. 2561"
+          "memberAsOf": "14 ธ.ค. 2561",
+          "moneyAsOf": "14 ธ.ค. 2561"
         },
         {
           "key": "2018-10",
           "label": "ต.ค.",
           "members": 3451,
           "money": 2741942,
-          "memberAsOf": "13 ธ.ค. 2561",
-          "moneyAsOf": "13 ธ.ค. 2561"
+          "memberAsOf": "14 ธ.ค. 2561",
+          "moneyAsOf": "14 ธ.ค. 2561"
         },
         {
           "key": "2018-11",
           "label": "พ.ย.",
           "members": 6033,
           "money": 4113375,
-          "memberAsOf": "13 ธ.ค. 2561",
-          "moneyAsOf": "13 ธ.ค. 2561"
+          "memberAsOf": "14 ธ.ค. 2561",
+          "moneyAsOf": "14 ธ.ค. 2561"
         },
         {
           "key": "2018-12",
           "label": "ธ.ค.",
-          "members": 2066,
-          "money": 2934640,
-          "memberAsOf": "13 ธ.ค. 2561",
-          "moneyAsOf": "13 ธ.ค. 2561",
+          "members": 2441,
+          "money": 3571590,
+          "memberAsOf": "14 ธ.ค. 2561",
+          "moneyAsOf": "14 ธ.ค. 2561",
           "partial": true
         }
       ]
     },
     {
       "year": 2560,
-      "asOf": "2017-12-13",
-      "members": 20341,
-      "money": 16965128,
+      "asOf": "2017-12-14",
+      "members": 20382,
+      "money": 17009678,
       "months": [
         {
           "key": "2017-01",
           "label": "ม.ค.",
           "members": 1523,
           "money": 1827360,
-          "memberAsOf": "13 ธ.ค. 2560",
-          "moneyAsOf": "13 ธ.ค. 2560"
+          "memberAsOf": "14 ธ.ค. 2560",
+          "moneyAsOf": "14 ธ.ค. 2560"
         },
         {
           "key": "2017-02",
           "label": "ก.พ.",
           "members": 2464,
           "money": 2026993,
-          "memberAsOf": "13 ธ.ค. 2560",
-          "moneyAsOf": "13 ธ.ค. 2560"
+          "memberAsOf": "14 ธ.ค. 2560",
+          "moneyAsOf": "14 ธ.ค. 2560"
         },
         {
           "key": "2017-03",
           "label": "มี.ค.",
           "members": 3307,
           "money": 2495140,
-          "memberAsOf": "13 ธ.ค. 2560",
-          "moneyAsOf": "13 ธ.ค. 2560"
+          "memberAsOf": "14 ธ.ค. 2560",
+          "moneyAsOf": "14 ธ.ค. 2560"
         },
         {
           "key": "2017-04",
           "label": "เม.ย.",
           "members": 1301,
           "money": 1283820,
-          "memberAsOf": "13 ธ.ค. 2560",
-          "moneyAsOf": "13 ธ.ค. 2560"
+          "memberAsOf": "14 ธ.ค. 2560",
+          "moneyAsOf": "14 ธ.ค. 2560"
         },
         {
           "key": "2017-05",
           "label": "พ.ค.",
           "members": 1869,
           "money": 1215510,
-          "memberAsOf": "13 ธ.ค. 2560",
-          "moneyAsOf": "13 ธ.ค. 2560"
+          "memberAsOf": "14 ธ.ค. 2560",
+          "moneyAsOf": "14 ธ.ค. 2560"
         },
         {
           "key": "2017-06",
           "label": "มิ.ย.",
           "members": 2228,
           "money": 1410969,
-          "memberAsOf": "13 ธ.ค. 2560",
-          "moneyAsOf": "13 ธ.ค. 2560"
+          "memberAsOf": "14 ธ.ค. 2560",
+          "moneyAsOf": "14 ธ.ค. 2560"
         },
         {
           "key": "2017-07",
           "label": "ก.ค.",
           "members": 1393,
           "money": 1200040,
-          "memberAsOf": "13 ธ.ค. 2560",
-          "moneyAsOf": "13 ธ.ค. 2560"
+          "memberAsOf": "14 ธ.ค. 2560",
+          "moneyAsOf": "14 ธ.ค. 2560"
         },
         {
           "key": "2017-08",
           "label": "ส.ค.",
           "members": 1341,
           "money": 1238068,
-          "memberAsOf": "13 ธ.ค. 2560",
-          "moneyAsOf": "13 ธ.ค. 2560"
+          "memberAsOf": "14 ธ.ค. 2560",
+          "moneyAsOf": "14 ธ.ค. 2560"
         },
         {
           "key": "2017-09",
           "label": "ก.ย.",
           "members": 1541,
           "money": 1490650,
-          "memberAsOf": "13 ธ.ค. 2560",
-          "moneyAsOf": "13 ธ.ค. 2560"
+          "memberAsOf": "14 ธ.ค. 2560",
+          "moneyAsOf": "14 ธ.ค. 2560"
         },
         {
           "key": "2017-10",
           "label": "ต.ค.",
           "members": 1725,
           "money": 1090410,
-          "memberAsOf": "13 ธ.ค. 2560",
-          "moneyAsOf": "13 ธ.ค. 2560"
+          "memberAsOf": "14 ธ.ค. 2560",
+          "moneyAsOf": "14 ธ.ค. 2560"
         },
         {
           "key": "2017-11",
           "label": "พ.ย.",
           "members": 1336,
           "money": 1306818,
-          "memberAsOf": "13 ธ.ค. 2560",
-          "moneyAsOf": "13 ธ.ค. 2560"
+          "memberAsOf": "14 ธ.ค. 2560",
+          "moneyAsOf": "14 ธ.ค. 2560"
         },
         {
           "key": "2017-12",
           "label": "ธ.ค.",
-          "members": 313,
-          "money": 379350,
-          "memberAsOf": "13 ธ.ค. 2560",
-          "moneyAsOf": "13 ธ.ค. 2560",
+          "members": 354,
+          "money": 423900,
+          "memberAsOf": "14 ธ.ค. 2560",
+          "moneyAsOf": "14 ธ.ค. 2560",
           "partial": true
         }
       ]
     },
     {
       "year": 2559,
-      "asOf": "2016-12-13",
-      "members": 131215,
-      "money": 156302650.33,
+      "asOf": "2016-12-14",
+      "members": 131284,
+      "money": 156397540.33,
       "months": [
         {
           "key": "2016-01",
           "label": "ม.ค.",
           "members": 6610,
           "money": 8338441.75,
-          "memberAsOf": "13 ธ.ค. 2559",
-          "moneyAsOf": "13 ธ.ค. 2559"
+          "memberAsOf": "14 ธ.ค. 2559",
+          "moneyAsOf": "14 ธ.ค. 2559"
         },
         {
           "key": "2016-02",
           "label": "ก.พ.",
           "members": 5631,
           "money": 6935082,
-          "memberAsOf": "13 ธ.ค. 2559",
-          "moneyAsOf": "13 ธ.ค. 2559"
+          "memberAsOf": "14 ธ.ค. 2559",
+          "moneyAsOf": "14 ธ.ค. 2559"
         },
         {
           "key": "2016-03",
           "label": "มี.ค.",
           "members": 14211,
           "money": 7179120.59,
-          "memberAsOf": "13 ธ.ค. 2559",
-          "moneyAsOf": "13 ธ.ค. 2559"
+          "memberAsOf": "14 ธ.ค. 2559",
+          "moneyAsOf": "14 ธ.ค. 2559"
         },
         {
           "key": "2016-04",
           "label": "เม.ย.",
           "members": 5307,
           "money": 4583799,
-          "memberAsOf": "13 ธ.ค. 2559",
-          "moneyAsOf": "13 ธ.ค. 2559"
+          "memberAsOf": "14 ธ.ค. 2559",
+          "moneyAsOf": "14 ธ.ค. 2559"
         },
         {
           "key": "2016-05",
           "label": "พ.ค.",
           "members": 3985,
           "money": 4897805,
-          "memberAsOf": "13 ธ.ค. 2559",
-          "moneyAsOf": "13 ธ.ค. 2559"
+          "memberAsOf": "14 ธ.ค. 2559",
+          "moneyAsOf": "14 ธ.ค. 2559"
         },
         {
           "key": "2016-06",
           "label": "มิ.ย.",
           "members": 3787,
           "money": 6128915,
-          "memberAsOf": "13 ธ.ค. 2559",
-          "moneyAsOf": "13 ธ.ค. 2559"
+          "memberAsOf": "14 ธ.ค. 2559",
+          "moneyAsOf": "14 ธ.ค. 2559"
         },
         {
           "key": "2016-07",
           "label": "ก.ค.",
           "members": 3370,
           "money": 3651899,
-          "memberAsOf": "13 ธ.ค. 2559",
-          "moneyAsOf": "13 ธ.ค. 2559"
+          "memberAsOf": "14 ธ.ค. 2559",
+          "moneyAsOf": "14 ธ.ค. 2559"
         },
         {
           "key": "2016-08",
           "label": "ส.ค.",
           "members": 4954,
           "money": 6481056,
-          "memberAsOf": "13 ธ.ค. 2559",
-          "moneyAsOf": "13 ธ.ค. 2559"
+          "memberAsOf": "14 ธ.ค. 2559",
+          "moneyAsOf": "14 ธ.ค. 2559"
         },
         {
           "key": "2016-09",
           "label": "ก.ย.",
           "members": 73979,
           "money": 100529575.99,
-          "memberAsOf": "13 ธ.ค. 2559",
-          "moneyAsOf": "13 ธ.ค. 2559"
+          "memberAsOf": "14 ธ.ค. 2559",
+          "moneyAsOf": "14 ธ.ค. 2559"
         },
         {
           "key": "2016-10",
           "label": "ต.ค.",
           "members": 4892,
           "money": 4091995,
-          "memberAsOf": "13 ธ.ค. 2559",
-          "moneyAsOf": "13 ธ.ค. 2559"
+          "memberAsOf": "14 ธ.ค. 2559",
+          "moneyAsOf": "14 ธ.ค. 2559"
         },
         {
           "key": "2016-11",
           "label": "พ.ย.",
           "members": 3835,
           "money": 2559791,
-          "memberAsOf": "13 ธ.ค. 2559",
-          "moneyAsOf": "13 ธ.ค. 2559"
+          "memberAsOf": "14 ธ.ค. 2559",
+          "moneyAsOf": "14 ธ.ค. 2559"
         },
         {
           "key": "2016-12",
           "label": "ธ.ค.",
-          "members": 654,
-          "money": 925170,
-          "memberAsOf": "13 ธ.ค. 2559",
-          "moneyAsOf": "13 ธ.ค. 2559",
+          "members": 723,
+          "money": 1020060,
+          "memberAsOf": "14 ธ.ค. 2559",
+          "moneyAsOf": "14 ธ.ค. 2559",
           "partial": true
         }
       ]
     },
     {
       "year": 2558,
-      "asOf": "2015-12-13",
-      "members": 382914,
-      "money": 329604683.73,
+      "asOf": "2015-12-14",
+      "members": 383559,
+      "money": 330383723.73,
       "months": [
         {
           "key": "2015-01",
           "label": "ม.ค.",
           "members": 0,
           "money": 0,
-          "memberAsOf": "13 ธ.ค. 2558",
-          "moneyAsOf": "13 ธ.ค. 2558"
+          "memberAsOf": "14 ธ.ค. 2558",
+          "moneyAsOf": "14 ธ.ค. 2558"
         },
         {
           "key": "2015-02",
           "label": "ก.พ.",
           "members": 0,
           "money": 0,
-          "memberAsOf": "13 ธ.ค. 2558",
-          "moneyAsOf": "13 ธ.ค. 2558"
+          "memberAsOf": "14 ธ.ค. 2558",
+          "moneyAsOf": "14 ธ.ค. 2558"
         },
         {
           "key": "2015-03",
           "label": "มี.ค.",
           "members": 0,
           "money": 0,
-          "memberAsOf": "13 ธ.ค. 2558",
-          "moneyAsOf": "13 ธ.ค. 2558"
+          "memberAsOf": "14 ธ.ค. 2558",
+          "moneyAsOf": "14 ธ.ค. 2558"
         },
         {
           "key": "2015-04",
           "label": "เม.ย.",
           "members": 0,
           "money": 0,
-          "memberAsOf": "13 ธ.ค. 2558",
-          "moneyAsOf": "13 ธ.ค. 2558"
+          "memberAsOf": "14 ธ.ค. 2558",
+          "moneyAsOf": "14 ธ.ค. 2558"
         },
         {
           "key": "2015-05",
           "label": "พ.ค.",
           "members": 0,
           "money": 0,
-          "memberAsOf": "13 ธ.ค. 2558",
-          "moneyAsOf": "13 ธ.ค. 2558"
+          "memberAsOf": "14 ธ.ค. 2558",
+          "moneyAsOf": "14 ธ.ค. 2558"
         },
         {
           "key": "2015-06",
           "label": "มิ.ย.",
           "members": 0,
           "money": 0,
-          "memberAsOf": "13 ธ.ค. 2558",
-          "moneyAsOf": "13 ธ.ค. 2558"
+          "memberAsOf": "14 ธ.ค. 2558",
+          "moneyAsOf": "14 ธ.ค. 2558"
         },
         {
           "key": "2015-07",
           "label": "ก.ค.",
           "members": 0,
           "money": 0,
-          "memberAsOf": "13 ธ.ค. 2558",
-          "moneyAsOf": "13 ธ.ค. 2558"
+          "memberAsOf": "14 ธ.ค. 2558",
+          "moneyAsOf": "14 ธ.ค. 2558"
         },
         {
           "key": "2015-08",
           "label": "ส.ค.",
           "members": 217215,
           "money": 203876929,
-          "memberAsOf": "13 ธ.ค. 2558",
-          "moneyAsOf": "13 ธ.ค. 2558"
+          "memberAsOf": "14 ธ.ค. 2558",
+          "moneyAsOf": "14 ธ.ค. 2558"
         },
         {
           "key": "2015-09",
           "label": "ก.ย.",
           "members": 94167,
           "money": 70315698.49,
-          "memberAsOf": "13 ธ.ค. 2558",
-          "moneyAsOf": "13 ธ.ค. 2558"
+          "memberAsOf": "14 ธ.ค. 2558",
+          "moneyAsOf": "14 ธ.ค. 2558"
         },
         {
           "key": "2015-10",
           "label": "ต.ค.",
           "members": 43595,
           "money": 31461671,
-          "memberAsOf": "13 ธ.ค. 2558",
-          "moneyAsOf": "13 ธ.ค. 2558"
+          "memberAsOf": "14 ธ.ค. 2558",
+          "moneyAsOf": "14 ธ.ค. 2558"
         },
         {
           "key": "2015-11",
           "label": "พ.ย.",
           "members": 23299,
           "money": 18712793.24,
-          "memberAsOf": "13 ธ.ค. 2558",
-          "moneyAsOf": "13 ธ.ค. 2558"
+          "memberAsOf": "14 ธ.ค. 2558",
+          "moneyAsOf": "14 ธ.ค. 2558"
         },
         {
           "key": "2015-12",
           "label": "ธ.ค.",
-          "members": 4638,
-          "money": 5237592,
-          "memberAsOf": "13 ธ.ค. 2558",
-          "moneyAsOf": "13 ธ.ค. 2558",
+          "members": 5283,
+          "money": 6016632,
+          "memberAsOf": "14 ธ.ค. 2558",
+          "moneyAsOf": "14 ธ.ค. 2558",
           "partial": true
         }
       ]
@@ -3416,15 +3416,19 @@ window.NSF_TABLEAU_LIVE = {
     },
     {
       "date": "2026-12-11",
-      "members": 207
+      "members": 374
     },
     {
       "date": "2026-12-12",
-      "members": 128
+      "members": 238
     },
     {
       "date": "2026-12-13",
-      "members": 98
+      "members": 208
+    },
+    {
+      "date": "2026-12-14",
+      "members": 178
     }
   ],
   "priorDaily": [
@@ -4815,50 +4819,54 @@ window.NSF_TABLEAU_LIVE = {
     {
       "date": "2025-12-13",
       "members": 352
+    },
+    {
+      "date": "2025-12-14",
+      "members": 373
     }
   ],
   "channels": [
     {
       "name": "ทรูมันนี่",
       "full": "บ. ทรู มันนี่ จำกัด",
-      "members": 35400,
-      "money": 5516335
+      "members": 35747,
+      "money": 5584695
     },
     {
       "name": "ธ.กรุงไทย",
       "full": "ธ. กรุงไทย จำกัด (มหาชน)",
-      "members": 27290,
-      "money": 11517216.71
+      "members": 27362,
+      "money": 11603720.88
     },
     {
       "name": "ธ.กสิกรไทย",
       "full": "ธ. กสิกรไทย จำกัด (มหาชน)",
-      "members": 16163,
-      "money": 5664933.64
+      "members": 16229,
+      "money": 5688683.64
     },
     {
       "name": "ช้อปปี้เพย์",
       "full": "บริษัท ช้อปปี้เพย์ (ประเทศไทย) จำกัด",
-      "members": 4162,
-      "money": 352527
+      "members": 4200,
+      "money": 355877
     },
     {
       "name": "ธ.ออมสิน",
       "full": "ธ. ออมสิน",
-      "members": 3753,
-      "money": 3399918
+      "members": 3774,
+      "money": 3432718
     },
     {
       "name": "แอดวานซ์ เอ็มเปย์",
       "full": "บ. แอดวานซ์ เอ็มเปย์ จำกัด",
-      "members": 3070,
-      "money": 1602884
+      "members": 3078,
+      "money": 1605284
     },
     {
       "name": "กอช. (agent)",
       "full": "กองทุนการออมแห่งชาติ (agent)",
-      "members": 2526,
-      "money": 2983614
+      "members": 2527,
+      "money": 2984114
     },
     {
       "name": "เสมียนตราอำเภอ/จังหวัด",
@@ -4869,8 +4877,8 @@ window.NSF_TABLEAU_LIVE = {
     {
       "name": "ธ.ก.ส.",
       "full": "ธ. เพื่อการเกษตรและสหกรณ์การเกษตร",
-      "members": 2061,
-      "money": 3009031.5
+      "members": 2068,
+      "money": 3011231.5
     },
     {
       "name": "สนง.คลังจังหวัด",
@@ -4881,20 +4889,20 @@ window.NSF_TABLEAU_LIVE = {
     {
       "name": "เครือข่ายองค์กรการเงินชุมชน",
       "full": "เครือข่ายองค์กรการเงินชุมชน",
-      "members": 293,
-      "money": 96850
+      "members": 295,
+      "money": 99150
     },
     {
       "name": "เซเว่นอีเลฟเว่น",
       "full": "ร้านเซเว่นอีเลฟเว่น",
-      "members": 85,
-      "money": 37710
+      "members": 87,
+      "money": 37948
     },
     {
       "name": "สหกรณ์",
       "full": "สหกรณ์",
-      "members": 43,
-      "money": 12750
+      "members": 44,
+      "money": 12850
     },
     {
       "name": "กอช. (สำนักงาน)",
@@ -4943,26 +4951,26 @@ window.NSF_TABLEAU_LIVE = {
     {
       "code": "3",
       "label": "แอป / e-Wallet",
-      "members": 69268,
-      "money": 16950055.73
+      "members": 69727,
+      "money": 17093765.73
     },
     {
       "code": "5",
       "label": "โมบายแบงก์กิ้ง",
-      "members": 19210,
-      "money": 8784975.12
+      "members": 19287,
+      "money": 8829379.29
     },
     {
       "code": "6",
       "label": "ตัวแทน / เจ้าหน้าที่",
-      "members": 4728,
-      "money": 3401934
+      "members": 4730,
+      "money": 3402534
     },
     {
       "code": "1",
       "label": "เคาน์เตอร์ / สาขา",
-      "members": 4581,
-      "money": 6290025
+      "members": 4608,
+      "money": 6323813
     },
     {
       "code": "2",
@@ -4975,14 +4983,14 @@ window.NSF_TABLEAU_LIVE = {
     {
       "code": "-",
       "name": "ไม่มีแคมเปญ",
-      "members": 66306,
-      "money": 28687898.69
+      "members": 66795,
+      "money": 28890800.86
     },
     {
       "code": "กยศ.",
       "name": "กยศ.",
-      "members": 15311,
-      "money": 939394.29
+      "members": 15352,
+      "money": 942394.29
     },
     {
       "code": "อว.",
@@ -4999,8 +5007,8 @@ window.NSF_TABLEAU_LIVE = {
     {
       "code": "กรมราชทัณฑ์",
       "name": "กรมราชทัณฑ์",
-      "members": 2424,
-      "money": 2882184
+      "members": 2425,
+      "money": 2882684
     },
     {
       "code": "amp",
@@ -5017,8 +5025,8 @@ window.NSF_TABLEAU_LIVE = {
     {
       "code": "สำนักงานสลากกินแบ่งรัฐบาล",
       "name": "สำนักงานสลากกินแบ่งรัฐบาล",
-      "members": 725,
-      "money": 427770
+      "members": 727,
+      "money": 440270
     },
     {
       "code": "สอศ.",
@@ -5029,20 +5037,20 @@ window.NSF_TABLEAU_LIVE = {
     {
       "code": "ดย.",
       "name": "ดย.",
-      "members": 368,
-      "money": 108886
+      "members": 369,
+      "money": 110386
+    },
+    {
+      "code": "ทิสโก้01",
+      "name": "ทิสโก้01",
+      "members": 315,
+      "money": 48450
     },
     {
       "code": "กระทรวงมหาดไทย",
       "name": "กระทรวงมหาดไทย",
       "members": 311,
       "money": 96450
-    },
-    {
-      "code": "ทิสโก้01",
-      "name": "ทิสโก้01",
-      "members": 309,
-      "money": 48150
     },
     {
       "code": "ทิสโก้02",
@@ -5058,41 +5066,41 @@ window.NSF_TABLEAU_LIVE = {
     },
     {
       "name": "แคมเปญอื่นๆ (20 แคมเปญ)",
-      "members": 1437,
-      "money": 1015116,
+      "members": 1462,
+      "money": 1016916,
       "code": "*"
     }
   ],
   "ages": [
     {
       "label": "15–19 ปี",
-      "members": 23623,
-      "money": 3052490.3
+      "members": 23776,
+      "money": 3075600.3
     },
     {
       "label": "20–24 ปี",
-      "members": 27137,
-      "money": 2477496.53
+      "members": 27265,
+      "money": 2486346.53
     },
     {
       "label": "25–29 ปี",
-      "members": 7649,
-      "money": 1869903.65
+      "members": 7710,
+      "money": 1881453.65
     },
     {
       "label": "30–39 ปี",
-      "members": 14692,
-      "money": 6579779.89
+      "members": 14787,
+      "money": 6650934.06
     },
     {
       "label": "40–49 ปี",
-      "members": 12980,
-      "money": 8098691.41
+      "members": 13045,
+      "money": 8128879.41
     },
     {
       "label": "50–59 ปี",
-      "members": 11465,
-      "money": 12990429.07
+      "members": 11528,
+      "money": 13068079.07
     },
     {
       "label": "60 ปีขึ้นไป",
@@ -5103,204 +5111,204 @@ window.NSF_TABLEAU_LIVE = {
   "occupations": [
     {
       "name": "นักเรียน นิสิต นักศึกษา",
-      "members": 42221,
-      "money": 4679208.11
+      "members": 42419,
+      "money": 4702718.11
     },
     {
       "name": "อื่นๆ",
-      "members": 20393,
-      "money": 9554331.24
+      "members": 20513,
+      "money": 9609935.41
     },
     {
       "name": "รับจ้างทั่วไป (เช่น ขับรถรับจ้าง วินมอเตอร์ไซด์ รับจ้างทำความสะอาด ฯลฯ)",
-      "members": 12988,
-      "money": 2880377
+      "members": 13105,
+      "money": 2915377
     },
     {
       "name": "ค้าขาย",
-      "members": 5953,
-      "money": 4772178.48
+      "members": 5976,
+      "money": 4782566.48
     },
     {
       "name": "เกษตรกร",
-      "members": 5719,
-      "money": 3636210.99
+      "members": 5752,
+      "money": 3663510.99
     },
     {
       "name": "พ่อบ้าน แม่บ้าน",
-      "members": 4365,
-      "money": 3973565.49
+      "members": 4398,
+      "money": 3990815.49
     },
     {
       "name": "ลูกจ้างชั่วคราวส่วนราชการ/รัฐวิสาหกิจ",
-      "members": 2485,
-      "money": 1043517.04
+      "members": 2500,
+      "money": 1046667.04
     },
     {
       "name": "ผู้ประกอบวิชาชีพอิสระ (เช่น นักบัญชี แพทย์ สถาปนิก ประกันภัย ไกด์ ฯลฯ)",
-      "members": 2048,
-      "money": 3099595
+      "members": 2055,
+      "money": 3119895
     },
     {
       "name": "ไม่ระบุ",
-      "members": 842,
-      "money": 1063480
+      "members": 857,
+      "money": 1092330
     },
     {
       "name": "ลูกจ้างชั่วคราวบริษัทเอกชน",
-      "members": 776,
-      "money": 724806.5
+      "members": 780,
+      "money": 725956.5
     }
   ],
   "regions": [
     {
       "name": "ภาคตะวันออกเฉียงเหนือ",
-      "members": 30949,
-      "money": 8750629.73
+      "members": 31127,
+      "money": 8772369.73
     },
     {
       "name": "ภาคกลาง",
-      "members": 29914,
-      "money": 15598528.73
+      "members": 30105,
+      "money": 15747902.9
     },
     {
       "name": "ภาคใต้",
-      "members": 16242,
-      "money": 3394591.11
+      "members": 16308,
+      "money": 3406591.11
     },
     {
       "name": "ภาคเหนือ",
-      "members": 9776,
-      "money": 3725534.19
+      "members": 9830,
+      "money": 3748322.19
     },
     {
       "name": "ภาคตะวันออก",
-      "members": 6802,
-      "money": 2702952.5
+      "members": 6850,
+      "money": 2715652.5
     },
     {
       "name": "ภาคตะวันตก",
-      "members": 4107,
-      "money": 1255033.59
+      "members": 4135,
+      "money": 1258933.59
     }
   ],
   "provinces": [
     {
       "name": "กรุงเทพมหานคร",
-      "members": 8968,
-      "money": 7728797.76
+      "members": 9031,
+      "money": 7799667.76
     },
     {
       "name": "นครราชสีมา",
-      "members": 2781,
-      "money": 765436.6
+      "members": 2797,
+      "money": 767086.6
     },
     {
       "name": "ขอนแก่น",
-      "members": 2655,
-      "money": 1004949.16
+      "members": 2667,
+      "money": 1005599.16
     },
     {
       "name": "อุดรธานี",
-      "members": 2637,
-      "money": 666304.55
+      "members": 2648,
+      "money": 667154.55
     },
     {
       "name": "นครศรีธรรมราช",
-      "members": 2611,
-      "money": 461319
+      "members": 2627,
+      "money": 462119
     },
     {
       "name": "อุบลราชธานี",
-      "members": 2520,
-      "money": 794552.99
+      "members": 2540,
+      "money": 797652.99
     },
     {
       "name": "บุรีรัมย์",
-      "members": 2514,
-      "money": 624352
-    },
-    {
-      "name": "ชลบุรี",
-      "members": 2483,
-      "money": 1168243
+      "members": 2528,
+      "money": 625302
     },
     {
       "name": "นครสวรรค์",
-      "members": 2480,
-      "money": 539111
+      "members": 2499,
+      "money": 566761
+    },
+    {
+      "name": "ชลบุรี",
+      "members": 2494,
+      "money": 1168893
     },
     {
       "name": "สงขลา",
-      "members": 2422,
-      "money": 589605
+      "members": 2431,
+      "money": 592755
     },
     {
       "name": "เชียงใหม่",
-      "members": 2349,
-      "money": 1277388.52
+      "members": 2370,
+      "money": 1281476.52
     },
     {
       "name": "สกลนคร",
-      "members": 2165,
-      "money": 421359
+      "members": 2177,
+      "money": 422609
     },
     {
       "name": "สุราษฎร์ธานี",
-      "members": 2114,
-      "money": 533600.03
+      "members": 2123,
+      "money": 538050.03
     },
     {
       "name": "เชียงราย",
-      "members": 2096,
-      "money": 825223.67
+      "members": 2108,
+      "money": 827573.67
     },
     {
       "name": "ปทุมธานี",
-      "members": 2026,
-      "money": 1011049
+      "members": 2040,
+      "money": 1014203.17
     },
     {
       "name": "นนทบุรี",
-      "members": 1983,
-      "money": 1367831.49
-    },
-    {
-      "name": "สมุทรปราการ",
-      "members": 1979,
-      "money": 1061692
+      "members": 1988,
+      "money": 1400531.49
     },
     {
       "name": "สุรินทร์",
-      "members": 1974,
-      "money": 732925.14
+      "members": 1986,
+      "money": 735775.14
+    },
+    {
+      "name": "สมุทรปราการ",
+      "members": 1985,
+      "money": 1061992
     },
     {
       "name": "ศรีสะเกษ",
-      "members": 1950,
-      "money": 430717.05
+      "members": 1956,
+      "money": 431067.05
     },
     {
       "name": "ร้อยเอ็ด",
-      "members": 1892,
-      "money": 501922
+      "members": 1900,
+      "money": 502712
     },
     {
       "name": "จังหวัดอื่นๆ (57 จังหวัด)",
-      "members": 45191,
-      "money": 12920890.89
+      "members": 45460,
+      "money": 12980790.89
     }
   ],
   "genders": [
     {
       "name": "หญิง",
-      "members": 53197,
-      "money": 19572542.25
+      "members": 53485,
+      "money": 19692034.42
     },
     {
       "name": "ชาย",
-      "members": 44593,
-      "money": 15854727.6
+      "members": 44870,
+      "money": 15957737.6
     }
   ],
   "statuses": [
@@ -5308,8 +5316,8 @@ window.NSF_TABLEAU_LIVE = {
       "code": "A",
       "name": "A · ปกติ",
       "label": "ปกติ",
-      "members": 96852,
-      "money": 34357176.85
+      "members": 97417,
+      "money": 34579679.02
     },
     {
       "code": "Q",
@@ -5349,43 +5357,43 @@ window.NSF_TABLEAU_LIVE = {
   ],
   "findings": [
     {
-      "title": "ทรูมันนี่ เป็นช่องทางหลัก 36.2%",
-      "body": "35,400 คน เงินงวดแรก 5,516,335 บาท เฉลี่ย 156 บาท/คน เทียบค่าเฉลี่ยรวม 362 บาท/คน",
+      "title": "ทรูมันนี่ เป็นช่องทางหลัก 36.3%",
+      "body": "35,747 คน เงินงวดแรก 5,584,695 บาท เฉลี่ย 156 บาท/คน เทียบค่าเฉลี่ยรวม 362 บาท/คน",
       "tone": "neutral"
     },
     {
-      "title": "3 ช่องทางแรกคิดเป็น 80.6% ของสมาชิกใหม่",
-      "body": "ทรูมันนี่ + ธ.กรุงไทย + ธ.กสิกรไทย รวม 78,853 คน การกระจุกตัวระดับนี้ควรติดตามความต่อเนื่องของช่องทางหลัก",
+      "title": "3 ช่องทางแรกคิดเป็น 80.7% ของสมาชิกใหม่",
+      "body": "ทรูมันนี่ + ธ.กรุงไทย + ธ.กสิกรไทย รวม 79,338 คน การกระจุกตัวระดับนี้ควรติดตามความต่อเนื่องของช่องทางหลัก",
       "tone": "warn"
     },
     {
       "title": "กยศ. เป็นแคมเปญที่มีสมาชิกสูงสุด",
-      "body": "15,311 คน (15.7%) เงินงวดแรก 939,394 บาท เฉลี่ย 61 บาท/คน; สมาชิกที่มีรหัสแคมเปญรวม 31,484 คน (32.2%)",
+      "body": "15,352 คน (15.6%) เงินงวดแรก 942,394 บาท เฉลี่ย 61 บาท/คน; สมาชิกที่มีรหัสแคมเปญรวม 31,560 คน (32.1%)",
       "tone": "neutral"
     },
     {
       "title": "20–24 ปี เป็นช่วงอายุที่มีสมาชิกมากที่สุด",
-      "body": "27,137 คน (27.8%) เงินงวดแรก 2,477,497 บาท เฉลี่ย 91 บาท/คน",
+      "body": "27,265 คน (27.7%) เงินงวดแรก 2,486,347 บาท เฉลี่ย 91 บาท/คน",
       "tone": "neutral"
     },
     {
       "title": "นักเรียน นิสิต นักศึกษา เป็นกลุ่มอาชีพหลัก",
-      "body": "42,221 คน (43.2%) เงินงวดแรก 4,679,208 บาท เฉลี่ย 111 บาท/คน",
+      "body": "42,419 คน (43.1%) เงินงวดแรก 4,702,718 บาท เฉลี่ย 111 บาท/คน",
       "tone": "neutral"
     },
     {
       "title": "ภาคตะวันออกเฉียงเหนือ มีสมาชิกใหม่มากที่สุด",
-      "body": "30,949 คน (31.6%); ส่วนภาคกลางมีเงินงวดแรกสูงสุด 15,598,529 บาท (44.0%)",
+      "body": "31,127 คน (31.6%); ส่วนภาคกลางมีเงินงวดแรกสูงสุด 15,747,903 บาท (44.2%)",
       "tone": "neutral"
     },
     {
       "title": "สมาชิกเพศหญิงมีสัดส่วน 54.4%",
-      "body": "จำนวน 53,197 คน จากสมาชิกใหม่ทั้งหมด 97,790 คน ณ 13 ธ.ค. 2569 ใช้ประกอบการออกแบบการสื่อสารให้เหมาะกับกลุ่มสมาชิก",
+      "body": "จำนวน 53,485 คน จากสมาชิกใหม่ทั้งหมด 98,355 คน ณ 14 ธ.ค. 2569 ใช้ประกอบการออกแบบการสื่อสารให้เหมาะกับกลุ่มสมาชิก",
       "tone": "neutral"
     },
     {
       "title": "กรุงเทพมหานคร มีสมาชิกใหม่สูงสุดรายจังหวัด",
-      "body": "8,968 คน คิดเป็น 9.2% ของสมาชิกใหม่ทั้งหมด เป็นพื้นที่สำคัญสำหรับศึกษาช่องทางเข้าถึงสมาชิก",
+      "body": "9,031 คน คิดเป็น 9.2% ของสมาชิกใหม่ทั้งหมด เป็นพื้นที่สำคัญสำหรับศึกษาช่องทางเข้าถึงสมาชิก",
       "tone": "neutral"
     },
     {
@@ -5395,8 +5403,8 @@ window.NSF_TABLEAU_LIVE = {
     }
   ],
   "caveats": [
-    "ยอดรวม รายเดือน ช่องทาง แคมเปญ ช่วงอายุ อาชีพ พื้นที่ เพศ สถานะ และข้อสังเกต อัปเดตจาก Tableau ถึง 13 ธ.ค. 2569 โดยใช้ข้อมูล aggregate เท่านั้น",
-    "เดือน ธ.ค. เป็นข้อมูลถึงวันที่ 13 และอาจยังไม่ครบเดือน",
+    "ยอดรวม รายเดือน ช่องทาง แคมเปญ ช่วงอายุ อาชีพ พื้นที่ เพศ สถานะ และข้อสังเกต อัปเดตจาก Tableau ถึง 14 ธ.ค. 2569 โดยใช้ข้อมูล aggregate เท่านั้น",
+    "เดือน ธ.ค. เป็นข้อมูลถึงวันที่ 14 และอาจยังไม่ครบเดือน",
     "รายการที่ Tableau ไม่ระบุรหัสแคมเปญแสดงเป็น “ไม่มีแคมเปญ” และรวมอยู่ในการกระทบยอด",
     "ป้ายกำกับ TR_CHANNEL_TYPE (แอป/โมบายแบงก์กิ้ง/เคาน์เตอร์/ตัวแทน) เป็นการตีความจากรูปแบบข้อมูล ยังไม่ได้ยืนยันกับเจ้าของข้อมูล",
     "คำอธิบายรหัส MEMBER_STATUS (A/Q/A3/R3/C/R1) เป็นการอนุมานและยังไม่ได้ยืนยันกับเจ้าของข้อมูล"
