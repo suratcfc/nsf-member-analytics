@@ -105,20 +105,28 @@ a{color:var(--ink)}
 .headline .note{font-size:12px;color:var(--muted);margin-top:12px;line-height:1.5}
 .headline .member-total,.headline .target-gap{padding-left:28px;border-left:1px solid var(--line)}
 .target-gap{container-type:inline-size}
-.tris-title,.tris-row{display:flex;align-items:center;gap:8px;font-variant-numeric:tabular-nums}
-.tris-title{justify-content:space-between;flex-wrap:wrap;font-size:15px;font-weight:600}
-.tris-title span{font-size:13px;color:var(--ink-soft);font-weight:400}
-#trisStatus{font-size:13px;color:var(--gold);margin:4px 0 9px;line-height:1.5}
-.tris-row{font-size:12px;color:var(--ink-soft);line-height:1.8}
-.tris-track{flex:1;background:var(--line);height:8px;border-radius:6px;overflow:hidden}
-.tris-track i{display:block;background:currentColor;height:100%}
-.tris-row.active{color:var(--gold);font-weight:600}
-.tris-row.done{color:var(--ahead)}
-.tris-row b{width:54px;text-align:right;font-weight:500}
-.tris-row small{width:50px;text-align:right;font-size:11px}
-@container (max-width:245px){
-  .tris-row{display:grid;grid-template-columns:1fr auto auto;gap:2px 8px;margin-top:6px;line-height:1.4}
-  .tris-track{grid-column:1/-1;grid-row:2;height:6px}
+.tris-title{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px;font-size:16px;font-weight:600}
+.tris-title span,#trisTotal{font-size:13px;color:var(--ink-soft);font-weight:400}
+.tris-title b{color:var(--ink)}
+#trisStatus{font-size:13px;color:var(--gold);line-height:1.5}
+#trisGauge{font-variant-numeric:tabular-nums;font-size:12px;line-height:1.4}
+.tris-track{position:relative;margin:36px 27px 34px 0;height:22px;border-radius:99px;background:#ecebe8;box-shadow:0 0 0 1px #b7c9d9}
+.tris-track i{display:block;height:100%;border-radius:inherit;background:#df3035}
+.tris-track.earned i{background:var(--ahead)}
+.tris-mark{position:absolute;top:-8px;bottom:-8px;border-left:2px dotted #829ab5;color:var(--ink-soft)}
+.tris-mark b,.tris-mark span{position:absolute;left:-1px;transform:translateX(-50%);white-space:nowrap}
+.tris-mark b{bottom:calc(100% + 3px)}
+.tris-mark span{top:calc(100% + 3px)}
+.tris-mark:last-child,.tris-mark.done{color:var(--ahead);border-color:#159861}
+.tris-mark:last-child:after{content:"";position:absolute;left:-5px;top:calc(50% - 4px);width:8px;height:8px;border-radius:50%;background:#159861}
+.tris-base{color:var(--muted);font-size:11px;margin-bottom:6px}
+@container (max-width:285px){
+  .tris-track{margin:54px 27px 36px 0;height:18px}
+  .tris-mark:nth-child(even){top:-28px}
+  .tris-mark span{font-size:10px}
+  .tris-mark:last-child:after{top:auto;bottom:13px}
+  .tris-title{font-size:14px}
+  .tris-title span{font-size:12px}
 }
 
 /* ---------- sections ---------- */
@@ -473,9 +481,10 @@ footer code{font-family:var(--mono);background:var(--paper-2);padding:2px 7px;bo
         <div class="note" id="kMembersDate">ณ วันที่ —</div>
       </div>
       <div class="target-gap" id="targetGap">
-        <div class="tris-title">ระดับ TRIS <span id="trisTotal"></span></div>
+        <div class="tris-title">ระดับ TRIS <span>เป้าทั้งปี <b>146,000</b></span></div>
+        <div id="trisGauge"></div>
+        <div id="trisTotal"></div>
         <div id="trisStatus" role="status"></div>
-        <div id="trisRows"></div>
       </div>
     </div>
   </div>
@@ -742,16 +751,19 @@ footer code{font-family:var(--mono);background:var(--paper-2);padding:2px 7px;bo
       level === limits.length ? 'ถึงระดับ 5 แล้ว · ระดับสูงสุด' :
       (level ? 'ผ่านระดับ ' + level + ' · อีก ' + nf(limits[level]-members) + ' คนถึงระดับ ' + (level+1)
              : 'กำลังเข้าสู่ระดับ 1 · อีก ' + nf(limits[0]-members) + ' คน');
-    document.getElementById('trisRows').innerHTML = limits.map(function(limit,i){
-      var start = limits[i-1] || 0;
-      var percent = valid ? Math.min(100, Math.max(0, (members-start)*100/(limit-start))) : 0;
-      var state = !valid ? '' : i < level ? 'done' : i === level ? 'active' : '';
-      var label = !valid ? '—' : percent === 100 ? '100%' : percent === 0 ? '0%' :
-        percent < 0.01 ? '&lt;0.01%' : nf(Math.min(99.99,percent),2) + '%';
-      return '<div class="tris-row '+state+'"><span>ระดับ '+(i+1)+'</span>'+
-        '<span class="tris-track" aria-hidden="true"><i style="width:'+percent+'%"></i></span>'+
-        '<b>'+nf(limit)+'</b><small>'+label+'</small></div>';
+    // Zoom the final 50k. Below that window, use equal-width level bands.
+    var base = 96000;
+    var early = valid && members < base;
+    var width = !valid ? 0 : early ? 20*members/limits[0] :
+      Math.min(100,100*(members-base)/(limits[4]-base));
+    var caption = early ? 'แบ่งตามระดับ · ช่วงแรก 0–106,000 คน' : 'สเกล 96,000–146,000 คน';
+    var marks = limits.map(function(limit,i){
+      return '<div class="tris-mark'+(i < level ? ' done' : '')+'" style="left:'+((i+1)*20)+'%">'+
+        '<b>'+nf(limit)+'</b><span>ระดับ '+(i+1)+'</span></div>';
     }).join('');
+    document.getElementById('trisGauge').innerHTML =
+      '<div class="tris-track'+(level ? ' earned' : '')+'"><i style="width:'+width+'%"></i>'+marks+
+      '</div><div class="tris-base">'+caption+'</div>';
   }
   renderHeaderMetrics();
 
