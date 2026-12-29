@@ -104,8 +104,22 @@ a{color:var(--ink)}
 .target .bignum{font-size:clamp(58px,7vw,82px);color:var(--gold)}
 .headline .note{font-size:12px;color:var(--muted);margin-top:12px;line-height:1.5}
 .headline .member-total,.headline .target-gap{padding-left:28px;border-left:1px solid var(--line)}
-.target-gap[data-state="behind"] .bignum{color:var(--behind)}
-.target-gap[data-state="ahead"] .bignum,.target-gap[data-state="met"] .bignum{color:var(--ahead)}
+.target-gap{container-type:inline-size}
+.tris-title,.tris-row{display:flex;align-items:center;gap:8px;font-variant-numeric:tabular-nums}
+.tris-title{justify-content:space-between;flex-wrap:wrap;font-size:15px;font-weight:600}
+.tris-title span{font-size:13px;color:var(--ink-soft);font-weight:400}
+#trisStatus{font-size:13px;color:var(--gold);margin:4px 0 9px;line-height:1.5}
+.tris-row{font-size:12px;color:var(--ink-soft);line-height:1.8}
+.tris-track{flex:1;background:var(--line);height:8px;border-radius:6px;overflow:hidden}
+.tris-track i{display:block;background:currentColor;height:100%}
+.tris-row.active{color:var(--gold);font-weight:600}
+.tris-row.done{color:var(--ahead)}
+.tris-row b{width:54px;text-align:right;font-weight:500}
+.tris-row small{width:50px;text-align:right;font-size:11px}
+@container (max-width:245px){
+  .tris-row{display:grid;grid-template-columns:1fr auto auto;gap:2px 8px;margin-top:6px;line-height:1.4}
+  .tris-track{grid-column:1/-1;grid-row:2;height:6px}
+}
 
 /* ---------- sections ---------- */
 section{padding:52px 0 4px;scroll-margin-top:142px}
@@ -459,9 +473,9 @@ footer code{font-family:var(--mono);background:var(--paper-2);padding:2px 7px;bo
         <div class="note" id="kMembersDate">ณ วันที่ —</div>
       </div>
       <div class="target-gap" id="targetGap">
-        <div class="label" id="kGapLabel">ส่วนต่างจากเป้าหมายทั้งปี</div>
-        <div class="bignum"><span id="kGap">—</span><small>คน</small></div>
-        <div class="note" id="kGapNote">เทียบกับเป้าหมายสมาชิกใหม่ทั้งปี</div>
+        <div class="tris-title">ระดับ TRIS <span id="trisTotal"></span></div>
+        <div id="trisStatus" role="status"></div>
+        <div id="trisRows"></div>
       </div>
     </div>
   </div>
@@ -716,22 +730,28 @@ footer code{font-family:var(--mono);background:var(--paper-2);padding:2px 7px;bo
     document.getElementById('kMembersDate').textContent =
       dateLabel ? 'ณ วันที่ ' + dateLabel : 'ยังไม่ระบุวันที่ข้อมูล';
 
-    var gapLabel = document.getElementById('kGapLabel');
-    var gapNode = document.getElementById('kGap');
-    var gapNote = document.getElementById('kGapNote');
-    var gapCard = document.getElementById('targetGap');
-    if(hasTarget && hasMembers){
-      var gap = target - members;
-      gapLabel.textContent = gap > 0 ? 'ยังขาดจากเป้าหมาย' : gap < 0 ? 'เกินเป้าหมายแล้ว' : 'ครบตามเป้าหมายแล้ว';
-      gapNode.textContent = nf(Math.abs(gap));
-      gapCard.setAttribute('data-state', gap > 0 ? 'behind' : gap < 0 ? 'ahead' : 'met');
-      gapNote.textContent = 'เทียบกับเป้าหมายทั้งปี ' + nf(target) + ' คน';
-    }else{
-      gapLabel.textContent = 'ส่วนต่างจากเป้าหมายทั้งปี';
-      gapNode.textContent = '—';
-      gapCard.setAttribute('data-state', 'unknown');
-      gapNote.textContent = 'รอข้อมูลเป้าหมายหรือยอดสมาชิก';
-    }
+    renderTris(hasMembers && D.totals.members != null ? members : null);
+  }
+
+  function renderTris(members){
+    var limits = [106000,116000,126000,136000,146000];
+    var valid = Number.isFinite(members) && members >= 0;
+    var level = limits.filter(function(limit){return members >= limit;}).length;
+    document.getElementById('trisTotal').textContent = valid ? 'สมาชิกใหม่ ' + nf(members) + ' คน' : '';
+    document.getElementById('trisStatus').textContent = !valid ? 'รอข้อมูลสมาชิกใหม่' :
+      level === limits.length ? 'ถึงระดับ 5 แล้ว · ระดับสูงสุด' :
+      (level ? 'ผ่านระดับ ' + level + ' · อีก ' + nf(limits[level]-members) + ' คนถึงระดับ ' + (level+1)
+             : 'กำลังเข้าสู่ระดับ 1 · อีก ' + nf(limits[0]-members) + ' คน');
+    document.getElementById('trisRows').innerHTML = limits.map(function(limit,i){
+      var start = limits[i-1] || 0;
+      var percent = valid ? Math.min(100, Math.max(0, (members-start)*100/(limit-start))) : 0;
+      var state = !valid ? '' : i < level ? 'done' : i === level ? 'active' : '';
+      var label = !valid ? '—' : percent === 100 ? '100%' : percent === 0 ? '0%' :
+        percent < 0.01 ? '&lt;0.01%' : nf(Math.min(99.99,percent),2) + '%';
+      return '<div class="tris-row '+state+'"><span>ระดับ '+(i+1)+'</span>'+
+        '<span class="tris-track" aria-hidden="true"><i style="width:'+percent+'%"></i></span>'+
+        '<b>'+nf(limit)+'</b><small>'+label+'</small></div>';
+    }).join('');
   }
   renderHeaderMetrics();
 
