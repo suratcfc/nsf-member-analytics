@@ -5420,8 +5420,8 @@ window.NSF_TABLEAU_LIVE = {
       "code": "A",
       "name": "A · ปกติ",
       "label": "ปกติ",
-      "members": 103905,
-      "money": 37609104.19
+      "members": 103897,
+      "money": 37590654.19
     },
     {
       "code": "Q",
@@ -5434,15 +5434,15 @@ window.NSF_TABLEAU_LIVE = {
       "code": "A3",
       "name": "A3 · ปกติ (สถานะย่อย)",
       "label": "ปกติ (สถานะย่อย)",
-      "members": 116,
-      "money": 77750
+      "members": 124,
+      "money": 96200
     },
     {
       "code": "R3",
       "name": "R3 · ลาออก",
       "label": "ลาออก",
-      "members": 102,
-      "money": 240979
+      "members": 103,
+      "money": 241079
     },
     {
       "code": "C",
@@ -5457,13 +5457,6 @@ window.NSF_TABLEAU_LIVE = {
       "label": "ยังไม่ยืนยันความหมาย",
       "members": 1,
       "money": 2500
-    },
-    {
-      "code": "R1",
-      "name": "R1 · ลาออก",
-      "label": "ลาออก",
-      "members": 1,
-      "money": 100
     }
   ],
   "findings": [
