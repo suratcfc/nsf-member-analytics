@@ -108,25 +108,19 @@ a{color:var(--ink)}
 .tris-title{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px;font-size:16px;font-weight:600}
 .tris-title span{font-size:13px;color:var(--ink-soft);font-weight:400}
 .tris-title b{color:var(--ink)}
-#trisTotal,#trisStatus{font-size:clamp(13px,5cqi,16px);line-height:1.5;color:var(--ink-soft)}
-#trisTotal{padding-top:5px}
-#trisStatus{color:var(--gold);text-wrap:balance}
-#trisTotal strong,#trisStatus strong{font:600 clamp(21px,9cqi,30px)/1.25 var(--mono);font-variant-numeric:tabular-nums}
-#trisTotal strong{color:var(--ink)}
-#trisStatus strong{font-size:clamp(19px,7.8cqi,26px)}
-#trisStatus span{white-space:nowrap}
 #trisGauge{font-variant-numeric:tabular-nums;font-size:12px;line-height:1.4}
-.tris-track{position:relative;margin:36px 27px 34px 0;height:22px;border-radius:99px;background:#ecebe8;box-shadow:0 0 0 1px #b7c9d9}
+.tris-track{position:relative;margin:40px 32px 29px 0;height:22px;border-radius:99px;background:#ecebe8;box-shadow:0 0 0 1px #b7c9d9}
 .tris-track i{display:block;height:100%;border-radius:inherit;background:#df3035}
 .tris-track.earned i{background:var(--ahead)}
 .tris-mark{position:absolute;top:-8px;bottom:-8px;border-left:2px dotted #829ab5;color:var(--ink-soft)}
 .tris-mark b,.tris-mark span{position:absolute;left:-1px;transform:translateX(-50%);white-space:nowrap}
-.tris-mark b{bottom:calc(100% + 3px)}
+.tris-mark b{font-size:clamp(12px,4.25cqi,15px);bottom:calc(100% + 3px)}
 .tris-mark span{top:calc(100% + 3px)}
 .tris-mark:last-child,.tris-mark.done{color:var(--ahead);border-color:#159861}
 .tris-mark:last-child:after{content:"";position:absolute;left:-5px;top:calc(50% - 4px);width:8px;height:8px;border-radius:50%;background:#159861}
-@container (max-width:285px){
-  .tris-track{margin:54px 27px 36px 0;height:18px}
+@container (max-width:305px){
+  .tris-mark b{font-size:13px}
+  .tris-track{margin:56px 28px 28px 0;height:18px}
   .tris-mark:nth-child(even){top:-28px}
   .tris-mark span{font-size:10px}
   .tris-mark:last-child:after{top:auto;bottom:13px}
@@ -488,8 +482,6 @@ footer code{font-family:var(--mono);background:var(--paper-2);padding:2px 7px;bo
       <div class="target-gap" id="targetGap">
         <div class="tris-title">ระดับ TRIS <span>เป้าทั้งปี <b>146,000</b></span></div>
         <div id="trisGauge"></div>
-        <div id="trisTotal"></div>
-        <div id="trisStatus" role="status"></div>
       </div>
     </div>
   </div>
@@ -751,13 +743,6 @@ footer code{font-family:var(--mono);background:var(--paper-2);padding:2px 7px;bo
     var limits = [106000,116000,126000,136000,146000];
     var valid = Number.isFinite(members) && members >= 0;
     var level = limits.filter(function(limit){return members >= limit;}).length;
-    document.getElementById('trisTotal').innerHTML = valid ? 'สมาชิกใหม่ <strong>' + nf(members) + '</strong> คน' : '';
-    var remaining = valid && level < limits.length ?
-      '<span>อีก <strong>' + nf(limits[level]-members) + '</strong> คน</span>' : '';
-    document.getElementById('trisStatus').innerHTML = !valid ? 'รอข้อมูลสมาชิกใหม่' :
-      level === limits.length ? 'ถึงระดับ 5 แล้ว · ระดับสูงสุด' :
-      (level ? 'ผ่านระดับ ' + level + ' · ' + remaining + 'ถึงระดับ ' + (level+1)
-             : 'กำลังเข้าสู่ระดับ 1 · ' + remaining);
     // Zoom the final 50k. Below that window, use equal-width level bands.
     var base = 96000;
     var early = valid && members < base;
