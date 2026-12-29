@@ -106,9 +106,15 @@ a{color:var(--ink)}
 .headline .member-total,.headline .target-gap{padding-left:28px;border-left:1px solid var(--line)}
 .target-gap{container-type:inline-size}
 .tris-title{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px;font-size:16px;font-weight:600}
-.tris-title span,#trisTotal{font-size:13px;color:var(--ink-soft);font-weight:400}
+.tris-title span{font-size:13px;color:var(--ink-soft);font-weight:400}
 .tris-title b{color:var(--ink)}
-#trisStatus{font-size:13px;color:var(--gold);line-height:1.5}
+#trisTotal,#trisStatus{font-size:clamp(13px,5cqi,16px);line-height:1.5;color:var(--ink-soft)}
+#trisTotal{padding-top:5px}
+#trisStatus{color:var(--gold);text-wrap:balance}
+#trisTotal strong,#trisStatus strong{font:600 clamp(21px,9cqi,30px)/1.25 var(--mono);font-variant-numeric:tabular-nums}
+#trisTotal strong{color:var(--ink)}
+#trisStatus strong{font-size:clamp(19px,7.8cqi,26px)}
+#trisStatus span{white-space:nowrap}
 #trisGauge{font-variant-numeric:tabular-nums;font-size:12px;line-height:1.4}
 .tris-track{position:relative;margin:36px 27px 34px 0;height:22px;border-radius:99px;background:#ecebe8;box-shadow:0 0 0 1px #b7c9d9}
 .tris-track i{display:block;height:100%;border-radius:inherit;background:#df3035}
@@ -119,7 +125,6 @@ a{color:var(--ink)}
 .tris-mark span{top:calc(100% + 3px)}
 .tris-mark:last-child,.tris-mark.done{color:var(--ahead);border-color:#159861}
 .tris-mark:last-child:after{content:"";position:absolute;left:-5px;top:calc(50% - 4px);width:8px;height:8px;border-radius:50%;background:#159861}
-.tris-base{color:var(--muted);font-size:11px;margin-bottom:6px}
 @container (max-width:285px){
   .tris-track{margin:54px 27px 36px 0;height:18px}
   .tris-mark:nth-child(even){top:-28px}
@@ -746,11 +751,13 @@ footer code{font-family:var(--mono);background:var(--paper-2);padding:2px 7px;bo
     var limits = [106000,116000,126000,136000,146000];
     var valid = Number.isFinite(members) && members >= 0;
     var level = limits.filter(function(limit){return members >= limit;}).length;
-    document.getElementById('trisTotal').textContent = valid ? 'สมาชิกใหม่ ' + nf(members) + ' คน' : '';
-    document.getElementById('trisStatus').textContent = !valid ? 'รอข้อมูลสมาชิกใหม่' :
+    document.getElementById('trisTotal').innerHTML = valid ? 'สมาชิกใหม่ <strong>' + nf(members) + '</strong> คน' : '';
+    var remaining = valid && level < limits.length ?
+      '<span>อีก <strong>' + nf(limits[level]-members) + '</strong> คน</span>' : '';
+    document.getElementById('trisStatus').innerHTML = !valid ? 'รอข้อมูลสมาชิกใหม่' :
       level === limits.length ? 'ถึงระดับ 5 แล้ว · ระดับสูงสุด' :
-      (level ? 'ผ่านระดับ ' + level + ' · อีก ' + nf(limits[level]-members) + ' คนถึงระดับ ' + (level+1)
-             : 'กำลังเข้าสู่ระดับ 1 · อีก ' + nf(limits[0]-members) + ' คน');
+      (level ? 'ผ่านระดับ ' + level + ' · ' + remaining + 'ถึงระดับ ' + (level+1)
+             : 'กำลังเข้าสู่ระดับ 1 · ' + remaining);
     // Zoom the final 50k. Below that window, use equal-width level bands.
     var base = 96000;
     var early = valid && members < base;
@@ -762,8 +769,8 @@ footer code{font-family:var(--mono);background:var(--paper-2);padding:2px 7px;bo
         '<b>'+nf(limit)+'</b><span>ระดับ '+(i+1)+'</span></div>';
     }).join('');
     document.getElementById('trisGauge').innerHTML =
-      '<div class="tris-track'+(level ? ' earned' : '')+'"><i style="width:'+width+'%"></i>'+marks+
-      '</div><div class="tris-base">'+caption+'</div>';
+      '<div role="group" aria-label="'+caption+'" class="tris-track'+(level ? ' earned' : '')+'"><i style="width:'+width+'%"></i>'+marks+
+      '</div>';
   }
   renderHeaderMetrics();
 
