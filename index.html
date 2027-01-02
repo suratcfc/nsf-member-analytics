@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>กอช. · สมาชิกใหม่ ปีปฏิทิน 2569</title>
-<meta name="description" content="แดชบอร์ดสรุปสมาชิกใหม่ของกองทุนการออมแห่งชาติ ปีปฏิทิน 2569 แจกแจงตามเดือน ช่องทาง แคมเปญ ช่วงอายุ อาชีพ และพื้นที่">
+<title>กอช. · สมาชิกใหม่ ปีปฏิทิน 2570 และ 2569</title>
+<meta name="description" content="แดชบอร์ดสรุปสมาชิกใหม่ของกองทุนการออมแห่งชาติ ปีปฏิทิน 2570 และ 2569 แจกแจงตามเดือน ช่องทาง แคมเปญ ช่วงอายุ อาชีพ และพื้นที่">
 <link rel="icon" href="assets/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -297,7 +297,7 @@ footer code{font-family:var(--mono);background:var(--paper-2);padding:2px 7px;bo
   html{scroll-behavior:auto}
 }
 
-/* Multi-year comparison: fixed 2569 baseline, explicit year labels and zero-based bars. */
+/* Multi-year comparison: selected report year baseline, explicit year labels and zero-based bars. */
 .month-chart{overflow:hidden}
 .month-toolbar{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:12px}
 .month-years{border:0;padding:0;margin:0;min-width:0;display:flex;gap:8px;flex-wrap:wrap}
@@ -436,6 +436,21 @@ footer code{font-family:var(--mono);background:var(--paper-2);padding:2px 7px;bo
 .month-sum p{margin:6px 0;color:var(--muted);font-size:13px}
 @media(max-width:700px){.month-picker-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:400px){.month-picker-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.year-tabs{display:inline-flex;gap:4px;padding:4px;border:1px solid var(--line);border-radius:14px;background:var(--paper);margin-bottom:22px}
+.year-tabs a{font-weight:600;padding:8px 22px;border-radius:10px;color:var(--ink-soft);text-decoration:none}
+.year-tabs a[aria-current]{background:var(--gold);color:#102032}
+.year-tabs a:hover:not([aria-current]){background:var(--line)}
+#plan70{padding:28px 0 6px}
+#plan70 h2{font-size:20px;margin:0}
+.plan-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.plan-head a{color:var(--ink-soft);font-size:13px;text-decoration:underline;text-underline-offset:4px}
+.mix-rail{display:flex;gap:3px;height:14px;border-radius:6px;overflow:hidden;margin:18px 0}
+.mix-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.mix-grid span{display:block;font-size:14px;color:var(--ink-soft)}
+.mix-grid i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:7px}
+.mix-grid b{font-size:24px;font-family:var(--mono)}
+.mix-grid small{margin-left:8px;color:var(--ink-soft)}
+@media(max-width:760px){.mix-grid{grid-template-columns:repeat(2,1fr);gap:15px 8px}.mix-grid b{font-size:20px}.mix-grid span{font-size:12px}.mix-grid small{margin-left:4px}}
 </style>
 </head>
 <body>
@@ -464,6 +479,10 @@ footer code{font-family:var(--mono);background:var(--paper-2);padding:2px 7px;bo
 
 <div class="hero" id="top">
   <div class="wrap">
+    <nav class="year-tabs" aria-label="เลือกปีปฏิทิน">
+      <a href="?year=2570" id="tab2570">ปี 2570</a>
+      <a href="?year=2569" id="tab2569">ปี 2569</a>
+    </nav>
     <p class="eyebrow">รายงานสรุปแจกแจง</p>
     <h1>แผนเป้าหมายสมาชิกใหม่ ปี 2569</h1>
     <p class="period" id="periodLine"></p>
@@ -487,6 +506,13 @@ footer code{font-family:var(--mono);background:var(--paper-2);padding:2px 7px;bo
   </div>
 </div>
 
+<section id="plan70" hidden>
+  <div class="wrap">
+    <div class="plan-head"><h2>เป้าหมายสมาชิกใหม่แยกตามกลุ่ม</h2>
+    <a href="https://suratcfc.github.io/nsf-executive-2570/?view=1&amp;tab=dashboard">ดูเกณฑ์ประเมินปี 2570 ↗</a></div>
+    <div class="mix-rail" aria-hidden="true"></div><div class="mix-grid"></div>
+  </div>
+</section>
 <main>
 
 <section id="เดือน">
@@ -647,9 +673,39 @@ footer code{font-family:var(--mono);background:var(--paper-2);padding:2px 7px;bo
 <script>
 (function(){
   'use strict';
-  var D = window.NSF_DATA;
+  var reportYear = new URLSearchParams(location.search).get('year') === '2569' ? 2569 : 2570;
+  var isNew = reportYear === 2570;
+  var thresholds = isNew ? [102600,115100,127600,140100,152600] : [106000,116000,126000,136000,146000];
+  var annualGoal = thresholds[4];
+  document.getElementById('tab'+reportYear).setAttribute('aria-current','page');
+  var LIVE = isNew ? window.NSF_TABLEAU_2570 : window.NSF_TABLEAU_LIVE;
+  document.title='กอช. · สมาชิกใหม่ ปีปฏิทิน '+reportYear;
+  if(isNew){
+    document.querySelector('.brand .sub').textContent='สมาชิกใหม่ ปีปฏิทิน 2570';
+    document.querySelector('.hero h1').textContent='แผนเป้าหมายสมาชิกใหม่ ปี 2570';
+    document.querySelector('.hero .eyebrow').textContent='ตัวชี้วัด 1.1 · น้ำหนัก 15%';
+    document.getElementById('kTargetLabel').textContent='แผนเป้าหมายปี 2570';
+    document.getElementById('kTarget').textContent=nf(annualGoal);
+    document.querySelector('.tris-title b').textContent=nf(annualGoal);
+    document.getElementById('dailyHint').textContent='ตั้งแต่ 1 ม.ค. 2570 · เลือกเดือนเพื่อดูทุกวัน';
+    document.getElementById('sumCurrentYear').textContent='เลือกทุกเดือนที่มีข้อมูลปี 2570';
+    document.querySelector('#ageTag').parentNode.firstChild.nodeValue='คำนวณจากปีเกิดเทียบปี 2570 · ';
+    document.getElementById('plan70').hidden=false;
+    [['นักเรียน / นักศึกษา',50,'#4E93DB'],['อาชีพอิสระ',35,'#46B8B0'],['รัฐและเอกชน',10,'#E3B655'],['หน่วยรับสมัคร',5,'#AF94EB']].forEach(function(g){
+      var bar=el('i');bar.style.flex=g[1];bar.style.background=g[2];document.querySelector('.mix-rail').appendChild(bar);
+      document.querySelector('.mix-grid').appendChild(el('div','','<span><i style="background:'+g[2]+'"></i>'+g[0]+'</span><b>'+nf(annualGoal*g[1]/100)+'</b><small>คน · '+g[1]+'%</small>'));
+    });
+    if(!LIVE || LIVE.meta.year!==reportYear || !LIVE.meta.periodEnd.startsWith('2027-')){
+      document.getElementById('periodLine').textContent='เริ่มนับ 1 มกราคม 2570 · รอข้อมูลสมาชิกใหม่รอบแรก';
+      document.getElementById('kMembersDate').textContent='กราฟและรายละเอียดจะแสดงเมื่อได้รับยอดยืนยันรอบแรก';
+      renderTris(null);
+      document.querySelectorAll('main,footer,#nav').forEach(function(n){n.remove();});
+      return;
+    }
+  }
+  var D = isNew ? {meta:{year:reportYear,definition:"สมาชิกใหม่ = TYPE IN ('1','3') · COUNTD(INVESTOR_CODE) · เงิน = SUM(PRINCIPLE)"},memberDrive:{totalTarget:annualGoal}} : window.NSF_DATA;
   if(!D){ document.body.innerHTML = '<div class="wrap" style="padding:60px 22px"><h1>โหลดข้อมูลไม่สำเร็จ</h1><p>ไม่พบไฟล์ <code>data/2569.js</code></p></div>'; return; }
-  var LIVE = window.NSF_TABLEAU_LIVE;
+
   if(LIVE){
     D.meta = Object.assign({}, D.meta, LIVE.meta || {});
     D.totals = Object.assign({}, D.totals, LIVE.totals || {});
@@ -741,15 +797,19 @@ footer code{font-family:var(--mono);background:var(--paper-2);padding:2px 7px;bo
   }
 
   function renderTris(members){
-    var limits = [106000,116000,126000,136000,146000];
+    var limits = thresholds;
     var valid = Number.isFinite(members) && members >= 0;
     var level = limits.filter(function(limit){return members >= limit;}).length;
-    // Zoom the final 50k. Below that window, use equal-width level bands.
-    var base = 96000;
-    var early = valid && members < base;
-    var width = !valid ? 0 : early ? 20*members/limits[0] :
-      Math.min(100,100*(members-base)/(limits[4]-base));
-    var caption = early ? 'แบ่งตามระดับ · ช่วงแรก 0–106,000 คน' : 'สเกล 96,000–146,000 คน';
+    // Each interval occupies one fifth of the gauge, including 0 to level 1.
+    var floor = level ? limits[level-1] : 0;
+    var width = !valid ? 0 : level===5 ? 100 :
+      20*(level + (members-floor)/(limits[level]-floor));
+    var caption = 'แบ่งตามระดับ · ช่วงแรก 0–'+nf(limits[0])+' คน';
+    // Preserve the previous dashboard's zoom for its year-end figures.
+    if(!isNew && members>=96000){
+      width=Math.min(100,(members-96000)/500);
+      caption='สเกล 96,000–146,000 คน';
+    }
     var marks = limits.map(function(limit,i){
       return '<div class="tris-mark'+(i < level ? ' done' : '')+'" style="left:'+((i+1)*20)+'%">'+
         '<b>'+nf(limit)+'</b><span>ระดับ '+(i+1)+'</span></div>';
@@ -810,22 +870,23 @@ footer code{font-family:var(--mono);background:var(--paper-2);padding:2px 7px;bo
   }
 
   // ---------- month chart ----------
-  // Grouped monthly comparison, anchored to 2569. Missing or misaligned history is never zero-filled here.
-  var monthYearColors = {2569:'#4E93DB',2568:'#8295A7',2567:'#E3B655',2566:'#E38C4A',2565:'#A2AE69',2564:'#D68FA9',2563:'#46B8B0',2562:'#B49AE8',2561:'#DB7373',2560:'#9BB9D6',2559:'#C5AA7B',2558:'#89C59D'};
+  // Grouped monthly comparison, anchored to the selected year. Missing or misaligned history is never zero-filled here.
+  var monthYearColors = {2570:'#58CFFA',2569:'#4E93DB',2568:'#8295A7',2567:'#E3B655',2566:'#E38C4A',2565:'#A2AE69',2564:'#D68FA9',2563:'#46B8B0',2562:'#B49AE8',2561:'#DB7373',2560:'#9BB9D6',2559:'#C5AA7B',2558:'#89C59D'};
   var monthYearOrder = [2569,2568,2567,2566,2565,2564,2563,2562,2561,2560,2559,2558];
-  var selectedMonthYears = [2569,2568,2567];
+  if(isNew) monthYearOrder.unshift(reportYear);
+  var selectedMonthYears = monthYearOrder.slice(0,3);
   function monthlySeries(){
     var cutoff = D.meta.periodEnd || '';
-    var series = [{year:2569,months:D.months || [],asOf:cutoff}];
+    var series = [{year:reportYear,months:D.months || [],asOf:cutoff}];
     (D.historicalYears || []).forEach(function(s){
       if(monthYearOrder.indexOf(s.year)>0 && Array.isArray(s.months) &&
          s.asOf === String(s.year-543)+cutoff.slice(4) &&
          !series.some(function(x){return x.year===s.year;})) series.push(s);
     });
-    if(!series.some(function(s){return s.year===2568;}) &&
+    if(!series.some(function(s){return s.year===reportYear-1;}) &&
        Array.isArray(D.priorMonths) && D.priorYear &&
-       D.priorYear.asOf === '2025'+cutoff.slice(4)){
-      series.push({year:2568,months:D.priorMonths,asOf:D.priorYear.asOf});
+       D.priorYear.asOf === String(reportYear-544)+cutoff.slice(4)){
+      series.push({year:reportYear-1,months:D.priorMonths,asOf:D.priorYear.asOf});
     }
     return series;
   }
@@ -853,21 +914,21 @@ footer code{font-family:var(--mono);background:var(--paper-2);padding:2px 7px;bo
       label.style.setProperty('--series-color',monthYearColors[year]);
       var input = el('input');input.type='checkbox';input.value=year;
       input.checked = ready && selectedMonthYears.indexOf(year)>=0;
-      input.disabled = year===2569 || !ready;
-      input.setAttribute('aria-label','ปี '+year+(year===2569?' ปีหลัก':(!ready?' รอข้อมูล':'')));
+      input.disabled = year===reportYear || !ready;
+      input.setAttribute('aria-label','ปี '+year+(year===reportYear?' ปีหลัก':(!ready?' รอข้อมูล':'')));
       input.addEventListener('change',function(){
         if(this.checked && selectedMonthYears.indexOf(year)<0) selectedMonthYears.push(year);
         else if(!this.checked) selectedMonthYears=selectedMonthYears.filter(function(y){return y!==year;});
         renderMonths();
       });
       label.appendChild(input);label.appendChild(el('i'));label.appendChild(el('span','',String(year)));
-      if(year===2569 || !ready) label.appendChild(el('small','',year===2569?'ปีหลัก':'รอข้อมูล'));
+      if(year===reportYear || !ready) label.appendChild(el('small','',year===reportYear?'ปีหลัก':'รอข้อมูล'));
       fieldset.appendChild(label);
     });
   }
   function renderMonths(){
     var all = monthlySeries();
-    var series = monthYearOrder.filter(function(y){return y===2569 || selectedMonthYears.indexOf(y)>=0;})
+    var series = monthYearOrder.filter(function(y){return y===reportYear || selectedMonthYears.indexOf(y)>=0;})
       .map(function(y){return all.find(function(s){return s.year===y;});}).filter(Boolean);
     var bars=document.getElementById('monthBars'),labs=document.getElementById('monthLabs'),legend=document.getElementById('monthLegend');
     bars.innerHTML='';labs.innerHTML='';legend.innerHTML='';
@@ -878,20 +939,20 @@ footer code{font-family:var(--mono);background:var(--paper-2);padding:2px 7px;bo
     series.forEach(function(s){
       months.forEach(function(m){var v=monthValue(monthRow(s,m));if(v!==null)values.push(v);});
       var item=el('span');var swatch=el('i');swatch.style.background=monthYearColors[s.year];item.appendChild(swatch);
-      item.appendChild(document.createTextNode('ปี '+s.year+(s.year===2569?' · ปีหลัก':'')));legend.appendChild(item);
+      item.appendChild(document.createTextNode('ปี '+s.year+(s.year===reportYear?' · ปีหลัก':'')));legend.appendChild(item);
     });
     var measure=metric==='members'?'จำนวนสมาชิกใหม่ (คน)':metric==='money'?'เงินนำส่งงวดแรก (บาท)':'เงินงวดแรกเฉลี่ยต่อคน (บาท/คน)';
-    document.getElementById('hMonth').textContent=measure+' · เปรียบเทียบปี 2558–2569';
+    document.getElementById('hMonth').textContent=measure+' · เปรียบเทียบปี 2558–'+reportYear;
     var missing=monthYearOrder.filter(function(y){return !all.some(function(s){return s.year===y;});});
-    document.getElementById('monthStatus').textContent='กำลังแสดง '+series.length+' ปี · ปี 2569 เป็นปีหลักเสมอ'+
-      (missing.length?' · รอข้อมูล Tableau ปี '+missing.join(', '):' · เลือกเปรียบเทียบได้พร้อมกันสูงสุด 12 ปี');
+    document.getElementById('monthStatus').textContent='กำลังแสดง '+series.length+' ปี · ปี '+reportYear+' เป็นปีหลักเสมอ'+
+      (missing.length?' · รอข้อมูล Tableau ปี '+missing.join(', '):' · เลือกเปรียบเทียบได้พร้อมกันสูงสุด '+monthYearOrder.length+' ปี');
     var reference=series.length>1?series[1]:null;
-    if(reference) legend.appendChild(el('span','','ป้าย %: ปี 2569 เทียบปี '+reference.year));
+    if(reference) legend.appendChild(el('span','','ป้าย %: ปี '+reportYear+' เทียบปี '+reference.year));
     var max=Math.max.apply(null,values) || 1;
     var table=document.getElementById('monthTable');table.innerHTML='';
-    var caption=el('caption');caption.textContent=measure+' · ปี 2569 ถึง '+summaryAsOf+' · ปีอื่นเทียบถึงวันและเดือนเดียวกัน';table.appendChild(caption);
+    var caption=el('caption');caption.textContent=measure+' · ปี '+reportYear+' ถึง '+summaryAsOf+' · ปีอื่นเทียบถึงวันและเดือนเดียวกัน';table.appendChild(caption);
     var thead=el('thead'),tr=el('tr');tr.appendChild(el('th','','เดือน'));
-    series.forEach(function(s){var th=el('th',s.year===2569?'anchor-col':'','ปี '+s.year);th.scope='col';tr.appendChild(th);});
+    series.forEach(function(s){var th=el('th',s.year===reportYear?'anchor-col':'','ปี '+s.year);th.scope='col';tr.appendChild(th);});
     thead.appendChild(tr);table.appendChild(thead);var tbody=el('tbody');
     months.forEach(function(m){
       var group=el('div','cb cmp');var pair=el('div','cbpair');var yearLabels=el('div','month-bar-years');
@@ -901,26 +962,26 @@ footer code{font-family:var(--mono);background:var(--paper-2);padding:2px 7px;bo
         var changeText=change===null?'—':(change>0?'+':'')+nf(change,1)+'%';
         var tone=change===null || Math.abs(change)<0.05?'flat':(change>0?'up':'down');
         var badge=el('span','yoy '+tone,changeText);
-        badge.title=m.label+' ปี 2569 เทียบปี '+reference.year;
+        badge.title=m.label+' ปี '+reportYear+' เทียบปี '+reference.year;
         group.appendChild(badge);
       }
       var row=el('tr');var rowHead=el('th');rowHead.scope='row';rowHead.textContent=m.label+(m.partial?' *':'');row.appendChild(rowHead);
       series.forEach(function(s){
         var data=monthRow(s,m),value=monthValue(data),height=(value===null?0:value/max*86)+'%';
-        var item=el('span','cbseries'+(s.year===2569?' current':'')+(m.partial?' part':'')+(value===null?' missing':''));
+        var item=el('span','cbseries'+(s.year===reportYear?' current':'')+(m.partial?' part':'')+(value===null?' missing':''));
         item.style.setProperty('--series-color',monthYearColors[s.year]);item.style.setProperty('--h',height);
         item.appendChild(el('span','cv',monthNumber(value,true)));
         if(value!==null){var bar=el('i');bar.setAttribute('data-h',height);item.appendChild(bar);}
         var text=m.label+' ปี '+s.year+' — '+(value===null?'ไม่มีข้อมูล':monthNumber(value,false)+' '+(metric==='members'?'คน':'บาท'))+(m.partial?' · ถึงวันเดียวกันของแต่ละปี':' · เต็มเดือน');
         item.title=text;item.tabIndex=0;item.setAttribute('role','img');item.setAttribute('aria-label',text);
-        pair.appendChild(item);yearLabels.appendChild(el('span',s.year===2569?'base-year':'',String(s.year)));
-        row.appendChild(el('td','num'+(s.year===2569?' anchor-col':''),monthNumber(value,false)));
+        pair.appendChild(item);yearLabels.appendChild(el('span',s.year===reportYear?'base-year':'',String(s.year)));
+        row.appendChild(el('td','num'+(s.year===reportYear?' anchor-col':''),monthNumber(value,false)));
       });
       group.appendChild(pair);bars.appendChild(group);
       var label=el('div');label.appendChild(yearLabels);label.appendChild(el('span','month-label'+(m.partial?' part':''),m.label+(m.partial?' *':'')));labs.appendChild(label);tbody.appendChild(row);
     });
     table.appendChild(tbody);
-    document.getElementById('monthNote').textContent='ปี 2569 ถึง '+summaryAsOf+
+    document.getElementById('monthNote').textContent='ปี '+reportYear+' ถึง '+summaryAsOf+
       ' · เดือนที่จบแล้วเทียบเต็มเดือน; แถบลายทาง (*) เทียบถึงวันเดียวกันของทุกปี · สเกลเริ่มที่ 0'+
       (metric==='money'?' · ป้ายกราฟ: พ. = พันบาท, ล. = ล้านบาท':'')+
       ' · เลื่อนกราฟซ้าย–ขวาเมื่อเลือกหลายปี · — หมายถึงไม่มีข้อมูล ไม่ใช่ 0';
@@ -931,12 +992,12 @@ footer code{font-family:var(--mono);background:var(--paper-2);padding:2px 7px;bo
     selectedMonthYears=monthYearOrder.slice();renderMonthControls();renderMonths();
   });
   document.getElementById('monthReset').addEventListener('click',function(){
-    selectedMonthYears=[2569,2568,2567];renderMonthControls();renderMonths();
+    selectedMonthYears=monthYearOrder.slice(0,3);renderMonthControls();renderMonths();
   });
 
   // Independent month selection: sum monthly new-member counts, never cumulative points.
   var pickedMonths=new Set();
-  var pickedViewYear=2569;
+  var pickedViewYear=reportYear;
   function selectableMonths(){
     return cumulativeSeries().map(function(s){
       var previous=0;
@@ -986,7 +1047,7 @@ footer code{font-family:var(--mono);background:var(--paper-2);padding:2px 7px;bo
       });
       field.appendChild(grid);container.appendChild(field);
     });
-    document.getElementById('sumSource').textContent='ปี 2569 ถึง '+summaryAsOf+' · ปีก่อนใช้ยอดเพิ่มระหว่างสิ้นเดือนจากข้อมูลสะสมเต็มปี · ผลรวมคือยอดรายเดือน ไม่ใช่จำนวนบุคคลไม่ซ้ำข้ามปี';
+    document.getElementById('sumSource').textContent='ปี '+reportYear+' ถึง '+summaryAsOf+' · ปีก่อนใช้ยอดเพิ่มระหว่างสิ้นเดือนจากข้อมูลสะสมเต็มปี · ผลรวมคือยอดรายเดือน ไม่ใช่จำนวนบุคคลไม่ซ้ำข้ามปี';
     renderPickedTotal();
   }
   document.getElementById('sumYear').addEventListener('change',function(){pickedViewYear=Number(this.value);renderMonthPicker();});
@@ -998,8 +1059,8 @@ footer code{font-family:var(--mono);background:var(--paper-2);padding:2px 7px;bo
   renderMonthPicker();
 
   // ---------- member-drive target trend ----------
-  var selectedDriveYears=[2569,2568,2567];
-  var driveDash={2569:'',2568:'7 3',2567:'',2566:'2 4',2565:'9 3 2 3',2564:'4 3'};
+  var selectedDriveYears=monthYearOrder.slice(0,3);
+  var driveDash={2570:'',2569:'',2568:'7 3',2567:'',2566:'2 4',2565:'9 3 2 3',2564:'4 3'};
   function driveDate(date){
     var a=date.split('-').map(Number),months=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
     return a[2]+' '+months[a[1]-1]+' '+(a[0]+543);
@@ -1023,7 +1084,7 @@ footer code{font-family:var(--mono);background:var(--paper-2);padding:2px 7px;bo
     return {year:year,asOf:asOf,members:total,points:points,fullYear:asOf===String(year-543)+'-12-31'};
   }
   function cumulativeSeries(){
-    var result=[],current=reviewedCumulativeMonths(2569,D.months,D.meta.periodEnd,D.totals.members);
+    var result=[],current=reviewedCumulativeMonths(reportYear,D.months,D.meta.periodEnd,D.totals.members);
     if(current)result.push(current);
     monthYearOrder.slice(1).forEach(function(year){
       var full=(D.cumulativeYears||[]).find(function(s){return s.year===year;});
@@ -1058,7 +1119,7 @@ footer code{font-family:var(--mono);background:var(--paper-2);padding:2px 7px;bo
         renderMemberDrive();
       });
       label.appendChild(input);label.appendChild(el('i'));label.appendChild(el('span','',String(year)));
-      if(year===2569||!ready)label.appendChild(el('small','',year===2569?'ปีปัจจุบัน':'รอข้อมูล'));
+      if(year===reportYear||!ready)label.appendChild(el('small','',year===reportYear?'ปีหลัก':'รอข้อมูล'));
       field.appendChild(label);
     });
   }
@@ -1080,7 +1141,7 @@ footer code{font-family:var(--mono);background:var(--paper-2);padding:2px 7px;bo
       var sw=el('span');sw.innerHTML='<b class="line-swatch" style="--series-color:'+monthYearColors[s.year]+';'+(driveDash[s.year]?'border-top-style:dashed':'')+'"></b>ผลจริงสะสมปี '+s.year;legend.appendChild(sw);
     });
     legend.appendChild(el('span','','<b class="line-swatch target-swatch"></b>เส้นเป้าหมาย '+nf(md.totalTarget)+' คน'));
-    var incomplete=all.filter(function(s){return s.year!==2569&&!s.fullYear;}).map(function(s){return s.year;});
+    var incomplete=all.filter(function(s){return s.year!==reportYear&&!s.fullYear;}).map(function(s){return s.year;});
     var missing=monthYearOrder.filter(function(year){return !all.some(function(s){return s.year===year;});});
     document.getElementById('driveStatus').textContent=(series.length?'กำลังแสดงเส้นผลจริง '+series.length+' ปี':'ยังไม่เลือกเส้นผลจริง')+
       ' · สเกลปรับอัตโนมัติตามปีที่เลือก · เส้นเป้าหมายแสดงตลอด'+
@@ -1092,7 +1153,7 @@ footer code{font-family:var(--mono);background:var(--paper-2);padding:2px 7px;bo
     var step=Math.max(5000,Math.ceil(peak/4/5000)*5000),top=step*4;
     function x(date){return L+plotW*drivePosition(date)/12;}
     function y(n){return H-B-plotH*n/top;}
-    var svg='<title>ยอดสมาชิกใหม่สะสม มกราคมถึงธันวาคม เทียบปี 2558–2569 และเส้นเป้าหมาย</title>';
+    var svg='<title>ยอดสมาชิกใหม่สะสม มกราคมถึงธันวาคม เทียบปี 2558–'+reportYear+' และเส้นเป้าหมาย</title>';
     for(var i=0;i<=4;i++){var yy=y(i*step);svg+='<line class="grid" x1="'+L+'" y1="'+yy+'" x2="'+(W-R)+'" y2="'+yy+'"/><text class="axis" x="'+(L-12)+'" y="'+(yy+4)+'" text-anchor="end">'+nf(i*step)+'</text>';}
     svg+='<text class="axis" x="'+(L-12)+'" y="17" text-anchor="end">คน</text>';
     var mons=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
@@ -1101,20 +1162,20 @@ footer code{font-family:var(--mono);background:var(--paper-2);padding:2px 7px;bo
       if(m<12)svg+='<text class="axis" x="'+(xx+plotW/24)+'" y="'+(H-20)+'" text-anchor="middle">'+mons[m]+'</text>';
     }
     var endLabels=[];
-    // User-approved calendar-year target: 0 at the start of January, 146,000 by the end of December.
+    // User-approved calendar-year target: 0 at the start of January, annual target by the end of December.
     // Use the full chart span (12 equal month intervals); keep observed data and historical plan metadata unchanged.
-    var targetStartDate='2026-01-01',targetEndDate='2026-12-31';
+    var targetStartDate=(reportYear-543)+'-01-01',targetEndDate=(reportYear-543)+'-12-31';
     svg+='<line data-series="target" x1="'+L+'" y1="'+y(0)+'" x2="'+(W-R)+'" y2="'+y(md.totalTarget)+'" stroke="'+cssvar('--gold')+'" stroke-width="3" stroke-dasharray="10 7"><title>เป้าหมายทั้งปี '+driveDate(targetStartDate)+' ถึง '+driveDate(targetEndDate)+' · เพิ่มแบบเฉลี่ยตลอด 12 เดือน จาก 0 สู่ '+nf(md.totalTarget)+' คน</title></line>';
     svg+='<circle cx="'+L+'" cy="'+y(0)+'" r="4" fill="'+cssvar('--gold')+'"><title>เริ่มเป้าหมาย '+driveDate(targetStartDate)+' · 0 คน</title></circle>';
     endLabels.push({x:W-R,y:y(md.totalTarget),text:'เป้าหมาย '+nf(md.totalTarget),color:cssvar('--gold')});
     series.slice().reverse().forEach(function(s){
       var color=monthYearColors[s.year],points=[[L,y(0)]].concat(s.points.map(function(p){return[x(p.date),y(p.members)];}));
-      svg+='<polyline class="series-line" data-year="'+s.year+'" stroke="'+color+'" stroke-width="'+(s.year===2569?3:2.5)+'"'+(driveDash[s.year]?' stroke-dasharray="'+driveDash[s.year]+'"':'')+' points="'+points.map(function(p){return p.join(',');}).join(' ')+'"><title>ผลจริงสะสมปี '+s.year+' ถึง '+driveDate(s.asOf)+' รวม '+nf(s.members)+' คน</title></polyline>';
+      svg+='<polyline class="series-line" data-year="'+s.year+'" stroke="'+color+'" stroke-width="'+(s.year===reportYear?3:2.5)+'"'+(driveDash[s.year]?' stroke-dasharray="'+driveDash[s.year]+'"':'')+' points="'+points.map(function(p){return p.join(',');}).join(' ')+'"><title>ผลจริงสะสมปี '+s.year+' ถึง '+driveDate(s.asOf)+' รวม '+nf(s.members)+' คน</title></polyline>';
       s.points.forEach(function(p){svg+=driveMarker(s.year,x(p.date),y(p.members),color,'ปี '+s.year+' · '+driveDate(p.date)+' · สะสม '+nf(p.members)+' คน');});
       var last=s.points[s.points.length-1];endLabels.push({x:x(last.date),y:y(last.members),text:s.year+' · '+nf(last.members),color:color});
     });
     var latest=D.meta.periodEnd,latestX=x(latest);
-    svg+='<line x1="'+latestX+'" y1="'+T+'" x2="'+latestX+'" y2="'+(H-B)+'" stroke="'+cssvar('--muted')+'" stroke-width="1" stroke-dasharray="2 4"/><text class="latest-label" x="'+(latestX-5)+'" y="20" text-anchor="end">ปี 2569 ถึง '+driveDate(latest)+'</text>';
+    svg+='<line x1="'+latestX+'" y1="'+T+'" x2="'+latestX+'" y2="'+(H-B)+'" stroke="'+cssvar('--muted')+'" stroke-width="1" stroke-dasharray="2 4"/><text class="latest-label" x="'+(latestX<260?latestX+5:latestX-5)+'" y="20" text-anchor="'+(latestX<260?'start':'end')+'">ปี '+reportYear+' ถึง '+driveDate(latest)+'</text>';
     var groups={};endLabels.forEach(function(label){var key=Math.round(label.x/25);(groups[key]||(groups[key]=[])).push(label);});
     Object.keys(groups).forEach(function(key){
       var labels=groups[key].sort(function(a,b){return a.y-b.y;});
@@ -1128,13 +1189,13 @@ footer code{font-family:var(--mono);background:var(--paper-2);padding:2px 7px;bo
     });
     svgNode.innerHTML=svg;
     svgNode.setAttribute('aria-label','ยอดสมาชิกใหม่สะสม มกราคมถึงธันวาคม · แสดงปี '+series.map(function(s){return s.year;}).join(', ')+' · เส้นเป้าหมาย '+nf(md.totalTarget)+' คน');
-    document.getElementById('driveNote').textContent='จุดบนเส้นคือยอดสะสม ณ สิ้นเดือน; ปี 2569 เดือนล่าสุดถึง '+driveDate(latest)+
+    document.getElementById('driveNote').textContent='จุดบนเส้นคือยอดสะสม ณ สิ้นเดือน; ปี '+reportYear+' เดือนล่าสุดถึง '+driveDate(latest)+
       ' และไม่แสดงค่าคาดการณ์หลังวันดังกล่าว · ปีเก่าแสดงตามช่วงข้อมูลที่มีจริง'+
       ' · เส้นประสีทองคือเป้าหมายทั้งปี '+driveDate(targetStartDate)+'–'+driveDate(targetEndDate)+' เพิ่มแบบเฉลี่ยตลอด 12 เดือน จาก 0 สู่ '+nf(md.totalTarget)+' คน';
   }
   renderDriveControls();
   document.getElementById('driveAll').addEventListener('click',function(){selectedDriveYears=monthYearOrder.slice();renderDriveControls();renderMemberDrive();});
-  document.getElementById('driveReset').addEventListener('click',function(){selectedDriveYears=[2569,2568,2567];renderDriveControls();renderMemberDrive();});
+  document.getElementById('driveReset').addEventListener('click',function(){selectedDriveYears=monthYearOrder.slice(0,3);renderDriveControls();renderMemberDrive();});
 
   // ---------- daily new members ----------
   var dailySelectedMonth = null;
@@ -1172,11 +1233,11 @@ footer code{font-family:var(--mono);background:var(--paper-2);padding:2px 7px;bo
     var lastDay=Number(rows[rows.length-1].date.slice(8,10));
     var isPartial=rows[rows.length-1].date===D.meta.periodEnd;
     document.getElementById('dailyMonthTotal').textContent=nf(total)+' คน';
-    document.getElementById('dailyMonthRange').textContent=firstDay+'–'+lastDay+' '+monthShort[monthIndex]+' 2569'+(isPartial?' · เดือนยังไม่ครบ':'');
+    document.getElementById('dailyMonthRange').textContent=firstDay+'–'+lastDay+' '+monthShort[monthIndex]+' '+reportYear+(isPartial?' · เดือนยังไม่ครบ':'');
     document.getElementById('dailyAverage').textContent=nf(total/rows.length,1)+' คน';
     document.getElementById('dailyPeak').textContent=nf(peak.members)+' คน';
-    document.getElementById('dailyPeakDate').textContent=Number(peak.date.slice(8,10))+' '+monthShort[monthIndex]+' 2569';
-    document.getElementById('dailyMonthLabel').textContent=monthNames[monthIndex]+' 2569';
+    document.getElementById('dailyPeakDate').textContent=Number(peak.date.slice(8,10))+' '+monthShort[monthIndex]+' '+reportYear;
+    document.getElementById('dailyMonthLabel').textContent=monthNames[monthIndex]+' '+reportYear;
     document.getElementById('dailyHint').textContent='1 ม.ค. – '+D.meta.dataAsOf+' · นับสมาชิกไม่ซ้ำภายในแต่ละวัน';
 
     var W=1000,H=360,L=58,R=18,T=28,B=42;
@@ -1193,16 +1254,16 @@ footer code{font-family:var(--mono);background:var(--paper-2);padding:2px 7px;bo
       var day=Number(r.date.slice(8,10)), cx=L+slot*i+slot/2;
       var top=y(r.members), height=Math.max(r.members?2:0,H-B-top);
       var cls='daily-bar'+(r===peak?' peak':'');
-      svg+='<g class="'+cls+'"><title>'+day+' '+monthShort[monthIndex]+' 2569 — '+nf(r.members)+' คน</title>'+
+      svg+='<g class="'+cls+'"><title>'+day+' '+monthShort[monthIndex]+' '+reportYear+' — '+nf(r.members)+' คน</title>'+
            '<rect x="'+(cx-barW/2)+'" y="'+(H-B-height)+'" width="'+barW+'" height="'+height+'" rx="3"></rect>'+
            '<text class="value" x="'+cx+'" y="'+Math.max(13,H-B-height-6)+'" text-anchor="middle">'+nf(r.members)+'</text>'+
            '<text class="axis" x="'+cx+'" y="'+(H-18)+'" text-anchor="middle">'+day+'</text></g>';
     });
     var chart=document.getElementById('dailyChart');
-    chart.setAttribute('aria-label','กราฟสมาชิกใหม่รายวัน เดือน'+monthNames[monthIndex]+' 2569 รวม '+nf(total)+' คน');
+    chart.setAttribute('aria-label','กราฟสมาชิกใหม่รายวัน เดือน'+monthNames[monthIndex]+' '+reportYear+' รวม '+nf(total)+' คน');
     chart.innerHTML=svg;
     document.getElementById('dailyFootnote').innerHTML=
-      'แท่งสีทองคือวันที่เพิ่มสูงสุด · แสดงทุกวันตั้งแต่ 1 ม.ค. 2569 ถึงข้อมูลล่าสุด โดยวันที่ไม่มีสมาชิกใหม่แสดงเป็น <b>0 คน</b>';
+      'แท่งสีทองคือวันที่เพิ่มสูงสุด · แสดงทุกวันตั้งแต่ 1 ม.ค. '+reportYear+' ถึงข้อมูลล่าสุด โดยวันที่ไม่มีสมาชิกใหม่แสดงเป็น <b>0 คน</b>';
   }
 
 
@@ -1389,7 +1450,7 @@ footer code{font-family:var(--mono);background:var(--paper-2);padding:2px 7px;bo
       shareOfMoney:'เงินงวดแรกทุกช่วงอายุ',
       asOf:ageAsOf,
       footnote:function(foot,avgMode){
-        foot.textContent='ข้อมูลถึง '+ageAsOf+' · คำนวณจากปีเกิดเทียบปี 2569 และกระทบยอดกับสมาชิกใหม่สะสมแล้ว · แสดงครบทั้ง '+rows.length+' ช่วงอายุ โดยชิ้นที่เล็กกว่า 0.5% คงสัดส่วนจริงไว้และทำเครื่องหมายเป็นจุดกลมที่ขอบวง'+
+        foot.textContent='ข้อมูลถึง '+ageAsOf+' · คำนวณจากปีเกิดเทียบปี '+reportYear+' และกระทบยอดกับสมาชิกใหม่สะสมแล้ว · แสดงครบทั้ง '+rows.length+' ช่วงอายุ โดยชิ้นที่เล็กกว่า 0.5% คงสัดส่วนจริงไว้และทำเครื่องหมายเป็นจุดกลมที่ขอบวง'+
           (avgMode?' · ค่าเฉลี่ยคำนวณจากเงินรวม ÷ จำนวนสมาชิก ไม่ได้นำค่าเฉลี่ยมารวมเป็นสัดส่วน':'')+' · ';
         var tableLink=el('a');tableLink.href='#ageTable';tableLink.textContent='ดูตัวเลขครบทุกช่วงอายุในตารางด้านล่าง';foot.appendChild(tableLink);
       }

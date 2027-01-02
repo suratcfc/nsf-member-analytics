@@ -5,7 +5,7 @@ import vm from 'node:vm';
 const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
 const yearOrder = JSON.parse(html.match(/var monthYearOrder = (\[[^;]+\]);/)[1]);
 assert.deepEqual(yearOrder, Array.from({length:12}, (_, i) => 2569-i));
-const ctx = { window: {}, monthYearOrder: yearOrder };
+const ctx = { window: {}, reportYear:2569, monthYearOrder: yearOrder };
 vm.createContext(ctx);
 vm.runInContext(readFileSync(new URL('../data/tableau-live.js', import.meta.url), 'utf8'), ctx);
 vm.runInContext('var D=window.NSF_TABLEAU_LIVE;', ctx);
