@@ -1,6 +1,8 @@
 /* Generated from aggregate-only Tableau VDS queries. Do not edit manually. */
 window.NSF_TABLEAU_LIVE = {
   "meta": {
+    "year": 2569,
+    "periodStart": "2026-01-01",
     "periodEnd": "2026-12-29",
     "periodLabel": "1 ม.ค. – 29 ธ.ค. 2569",
     "dataAsOf": "29 ธ.ค. 2569",
