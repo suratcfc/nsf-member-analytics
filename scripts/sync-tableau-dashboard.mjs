@@ -9,7 +9,11 @@ const DEFAULTS = {
   datasourceLuid: "08ae6a5c-4b0d-418f-8881-95a11ed5ab28"
 };
 
-const YEAR_AD = 2026;
+const YEAR_AD = Number(process.argv[2] || 2026);
+if (![2026,2027].includes(YEAR_AD)) throw new Error("Unsupported dashboard year");
+const current = YEAR_AD === 2027;
+const liveName = current ? "tableau-2570.js" : "tableau-live.js";
+const liveKey = current ? "NSF_TABLEAU_2570" : "NSF_TABLEAU_LIVE";
 const HISTORY_START_YEAR_AD = 2015;
 const YEAR_BE = YEAR_AD + 543;
 const PRIOR_YEAR_AD = YEAR_AD - 1;
@@ -18,7 +22,7 @@ const PERIOD_START = `${YEAR_AD}-01-01`;
 const PERIOD_END = `${YEAR_AD}-12-31`;
 const PRIOR_PERIOD_START = `${PRIOR_YEAR_AD}-01-01`;
 const DATA_FILE = new URL("../data/2569.js", import.meta.url);
-const LIVE_FILE = new URL("../data/tableau-live.js", import.meta.url);
+const LIVE_FILE = new URL(`../data/${liveName}`, import.meta.url);
 const INDEX_FILE = new URL("../index.html", import.meta.url);
 const THAI_MONTHS = ["ม.ค.", "ก.พ.", "มี.ค.", "เม.ย.", "พ.ค.", "มิ.ย.", "ก.ค.", "ส.ค.", "ก.ย.", "ต.ค.", "พ.ย.", "ธ.ค."];
 const CHANNEL_NAMES = new Map([
@@ -614,6 +618,8 @@ async function queryHistoryYear(token, year, currentAsOf) {
       { fieldCaption: "PRINCIPLE", function: "SUM", fieldAlias: "money" }
     ], ["1", "3"], range)
   ]);
+  if (!monthRows.length && (!summaryRows.length ||
+      (summaryRows.length === 1 && Number(summaryRows[0].members) === 0))) return null;
   const summary = expectSingleRow(summaryRows, label);
   const members = numberField(summary, "members", label);
   const money = roundMoney(numberField(summary, "money", label));
@@ -663,8 +669,10 @@ async function queryCumulativeYear(token, year) {
   return validateCumulativeYear(expectSingleRow(rows, `Cumulative year ${year + 543}`), year);
 }
 
-const baseSource = await readFile(DATA_FILE, "utf8");
-const base = loadBaseData(baseSource);
+const context = {window:{}};
+vm.runInNewContext(await readFile(LIVE_FILE, "utf8"),context,{timeout:1000});
+const previous = context.window[liveKey];
+const base = current ? {} : loadBaseData(await readFile(DATA_FILE,"utf8"));
 let token;
 
 try {
@@ -675,6 +683,8 @@ try {
   console.log(`Approved gender aggregate field: ${genderField}`);
   console.log(`Approved campaign aggregate field: ${campaignField}`);
 
+  await syncYear();
+  async function syncYear(){
   const summaryRows = await queryDatasource(token, "New-member summary query", [
     calculation("members", "COUNTD([INVESTOR_CODE])"),
     calculation("money", "SUM([PRINCIPLE])"),
@@ -685,6 +695,11 @@ try {
     calculation("asOf", "MAX([TR_DATE])")
   ], ["1", "3"]);
 
+  if (current && !previous && (!summaryRows.length ||
+      (summaryRows.length === 1 && !summaryRows[0].asOf && Number(summaryRows[0].members || 0) === 0))) {
+    console.log("Waiting for first Tableau transactions for 2570");
+    return;
+  }
   const summary = expectSingleRow(summaryRows, "New-member summary query");
   const members = Math.round(numberField(summary, "members", "New-member summary query"));
   const money = roundMoney(numberField(summary, "money", "New-member summary query"));
@@ -695,6 +710,7 @@ try {
   const rawAsOf = textField(summary, "asOf", "New-member summary query");
   console.log(`Tableau aggregate MAX(TR_DATE): ${rawAsOf}`);
   const asOf = normalizeDate(rawAsOf, "New-member summary query");
+  if (previous && asOf < previous.meta.periodEnd) throw new Error("Refusing older cutoff");
   const priorAsOf = `${PRIOR_YEAR_AD}${asOf.slice(4)}`;
 
   const [monthResult, dailyResult, channelResult, channelTypeResult, campaignResult, ageResult, occupationResult, regionResult, provinceResult, genderResult, statusResult, priorSummaryRows, priorMonthResult, priorDailyResult] = await Promise.all([
@@ -766,7 +782,7 @@ try {
   if (!Number.isInteger(members) || members < 1 || members > 1_000_000) {
     throw new Error("New-member total is outside the approved validation range");
   }
-  const previousMembers = Number(base?.totals?.members || 0);
+  const previousMembers = Number(previous?.totals?.members || base?.totals?.members || 0);
   if (previousMembers && members < previousMembers * 0.8) {
     throw new Error("New-member total decreased by more than 20%; refusing to overwrite the dashboard");
   }
@@ -852,7 +868,8 @@ try {
   }];
   // Query one historical year at a time to keep the Tableau workload bounded.
   for (let year = YEAR_AD - 2; year >= HISTORY_START_YEAR_AD; year -= 1) {
-    historicalYears.push(await queryHistoryYear(token, year, asOf));
+    const history = await queryHistoryYear(token, year, asOf);
+    if (history) historicalYears.push(history);
   }
 
   const cumulativeYears = [];
@@ -902,7 +919,7 @@ try {
   ];
   const live = {
     meta: {
-      periodEnd: asOf,
+      year: YEAR_BE, periodStart: PERIOD_START, periodEnd: asOf,
       periodLabel: `1 ม.ค. – ${displayDate}`,
       dataAsOf: displayDate,
       summaryAsOf: displayDate,
@@ -946,15 +963,15 @@ try {
     caveats
   };
 
-  const payload = `/* Generated from aggregate-only Tableau VDS queries. Do not edit manually. */\nwindow.NSF_TABLEAU_LIVE = ${JSON.stringify(live, null, 2)};\n`;
+  const payload = `/* Generated from aggregate-only Tableau VDS queries. Do not edit manually. */\nwindow.${liveKey} = ${JSON.stringify(live, null, 2)};\n`;
   const fingerprint = createHash("sha256").update(payload).digest("hex").slice(0, 12);
   let index = await readFile(INDEX_FILE, "utf8");
-  const cachePattern = /data\/tableau-live\.js\?v=[A-Za-z0-9._-]+/g;
+  const cachePattern = current ? /data\/tableau-2570\.js\?v=[A-Za-z0-9._-]+/g : /data\/tableau-live\.js\?v=[A-Za-z0-9._-]+/g;
   const cacheMatches = index.match(cachePattern);
   if (!cacheMatches || cacheMatches.length !== 1) {
     throw new Error("Expected one Tableau live-data cache-buster in index.html");
   }
-  index = index.replace(cachePattern, `data/tableau-live.js?v=${fingerprint}`);
+  index = index.replace(cachePattern, `data/${liveName}?v=${fingerprint}`);
 
   await writeFile(LIVE_FILE, payload, "utf8");
   await writeFile(INDEX_FILE, index, "utf8");
@@ -962,6 +979,7 @@ try {
   console.log(`Tableau aggregate sync passed: ${members.toLocaleString("en-US")} members as of ${displayDate}`);
   console.log(`Approved live sections: ${live.meta.liveSections.join(", ")}`);
   console.log("No person-level rows, unrestricted metadata, or credentials were written to the repository");
+  }
 } finally {
   if (token) await signOut(token);
 }

@@ -47,7 +47,7 @@ jobs:
 
           while true; do
             echo "Tableau sync attempt ${attempt}/${max_attempts}"
-            if node scripts/sync-tableau-dashboard.mjs; then
+            if node scripts/sync-tableau-dashboard.mjs 2026 && node scripts/sync-tableau-dashboard.mjs 2027; then
               break
             fi
 
@@ -65,22 +65,23 @@ jobs:
       - name: Reject person-level fields and validate generated JavaScript
         shell: bash
         run: |
-          if grep -Eiq 'CITIZEN_ID|FULLNAME|EMAIL|LINE_ID|FULLADDRESS|เบอร์โทรศัพท์' data/tableau-live.js; then
+          if grep -Eiq 'CITIZEN_ID|FULLNAME|EMAIL|LINE_ID|FULLADDRESS|เบอร์โทรศัพท์' data/tableau-live.js data/tableau-2570.js; then
             echo "Person-level field detected; refusing to publish"
             exit 1
           fi
           node --check data/tableau-live.js
+          node --check data/tableau-2570.js
           git diff --check
       - name: Commit changed aggregate snapshot
         shell: bash
         run: |
-          if git diff --quiet -- data/tableau-live.js index.html; then
+          if git diff --quiet -- data/tableau-live.js data/tableau-2570.js index.html; then
             echo "No Tableau aggregate change"
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/tableau-live.js index.html
+          git add data/tableau-live.js data/tableau-2570.js index.html
           git commit -m "อัปเดต Dashboard จาก Tableau อัตโนมัติ"
           git push
 
